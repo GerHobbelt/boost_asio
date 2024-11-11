@@ -620,11 +620,17 @@ Forwarding function call operator.
   template<
       typename... Args>
   result_of_t< T(Args...)> ``[link boost_asio.reference.allocator_binder.operator_lp__rp_.overload2 operator()]``(
-      Args &&... args) const;
+      Args &&... args);
   ``  [''''&raquo;''' [link boost_asio.reference.allocator_binder.operator_lp__rp_.overload2 more...]]``
 
+  template<
+      typename... Args>
+  result_of_t< T(Args...)> ``[link boost_asio.reference.allocator_binder.operator_lp__rp_.overload3 operator()]``(
+      Args &&... args) const;
+  ``  [''''&raquo;''' [link boost_asio.reference.allocator_binder.operator_lp__rp_.overload3 more...]]``
 
-[section:overload1 allocator_binder::operator() (1 of 2 overloads)]
+
+[section:overload1 allocator_binder::operator() (1 of 3 overloads)]
 
 
 Forwarding function call operator. 
@@ -641,7 +647,24 @@ Forwarding function call operator.
 
 
 
-[section:overload2 allocator_binder::operator() (2 of 2 overloads)]
+[section:overload2 allocator_binder::operator() (2 of 3 overloads)]
+
+
+Forwarding function call operator. 
+
+
+  template<
+      typename... Args>
+  result_of_t< T(Args...)> operator()(
+      Args &&... args);
+
+
+
+[endsect]
+
+
+
+[section:overload3 allocator_binder::operator() (3 of 3 overloads)]
 
 
 Forwarding function call operator. 
@@ -79897,11 +79920,17 @@ Forwarding function call operator.
   template<
       typename... Args>
   result_of_t< T(Args...)> ``[link boost_asio.reference.cancellation_slot_binder.operator_lp__rp_.overload2 operator()]``(
-      Args &&... args) const;
+      Args &&... args);
   ``  [''''&raquo;''' [link boost_asio.reference.cancellation_slot_binder.operator_lp__rp_.overload2 more...]]``
 
+  template<
+      typename... Args>
+  result_of_t< T(Args...)> ``[link boost_asio.reference.cancellation_slot_binder.operator_lp__rp_.overload3 operator()]``(
+      Args &&... args) const;
+  ``  [''''&raquo;''' [link boost_asio.reference.cancellation_slot_binder.operator_lp__rp_.overload3 more...]]``
 
-[section:overload1 cancellation_slot_binder::operator() (1 of 2 overloads)]
+
+[section:overload1 cancellation_slot_binder::operator() (1 of 3 overloads)]
 
 
 Forwarding function call operator. 
@@ -79918,7 +79947,24 @@ Forwarding function call operator.
 
 
 
-[section:overload2 cancellation_slot_binder::operator() (2 of 2 overloads)]
+[section:overload2 cancellation_slot_binder::operator() (2 of 3 overloads)]
+
+
+Forwarding function call operator. 
+
+
+  template<
+      typename... Args>
+  result_of_t< T(Args...)> operator()(
+      Args &&... args);
+
+
+
+[endsect]
+
+
+
+[section:overload3 cancellation_slot_binder::operator() (3 of 3 overloads)]
 
 
 Forwarding function call operator. 
@@ -97189,11 +97235,17 @@ Forwarding function call operator.
   template<
       typename... Args>
   result_of_t< T(Args...)> ``[link boost_asio.reference.executor_binder.operator_lp__rp_.overload2 operator()]``(
-      Args &&... args) const;
+      Args &&... args);
   ``  [''''&raquo;''' [link boost_asio.reference.executor_binder.operator_lp__rp_.overload2 more...]]``
 
+  template<
+      typename... Args>
+  result_of_t< T(Args...)> ``[link boost_asio.reference.executor_binder.operator_lp__rp_.overload3 operator()]``(
+      Args &&... args) const;
+  ``  [''''&raquo;''' [link boost_asio.reference.executor_binder.operator_lp__rp_.overload3 more...]]``
 
-[section:overload1 executor_binder::operator() (1 of 2 overloads)]
+
+[section:overload1 executor_binder::operator() (1 of 3 overloads)]
 
 
 Forwarding function call operator. 
@@ -97210,7 +97262,24 @@ Forwarding function call operator.
 
 
 
-[section:overload2 executor_binder::operator() (2 of 2 overloads)]
+[section:overload2 executor_binder::operator() (2 of 3 overloads)]
+
+
+Forwarding function call operator. 
+
+
+  template<
+      typename... Args>
+  result_of_t< T(Args...)> operator()(
+      Args &&... args);
+
+
+
+[endsect]
+
+
+
+[section:overload3 executor_binder::operator() (3 of 3 overloads)]
 
 
 Forwarding function call operator. 
@@ -104648,7 +104717,7 @@ If no operation completes with an error, waits for completion of all operations.
   template<
       typename E,
       typename... Args>
-  constexpr constraint_t< !is_same< decay_t< E >, boost::system::error_code >::value &&!is_same< decay_t< E >, std::exception_ptr >::value, cancellation_type_t > ``[link boost_asio.reference.experimental__wait_for_one_error.operator_lp__rp_.overload2 operator()]``(
+  constexpr constraint_t<!is_disposition< E >::value, cancellation_type_t > ``[link boost_asio.reference.experimental__wait_for_one_error.operator_lp__rp_.overload2 operator()]``(
       const E & ,
       Args && ...) const;
   ``  [''''&raquo;''' [link boost_asio.reference.experimental__wait_for_one_error.operator_lp__rp_.overload2 more...]]``
@@ -104656,7 +104725,7 @@ If no operation completes with an error, waits for completion of all operations.
   template<
       typename E,
       typename... Args>
-  constexpr constraint_t< is_same< decay_t< E >, boost::system::error_code >::value||is_same< decay_t< E >, std::exception_ptr >::value, cancellation_type_t > ``[link boost_asio.reference.experimental__wait_for_one_error.operator_lp__rp_.overload3 operator()]``(
+  constexpr constraint_t< is_disposition< E >::value, cancellation_type_t > ``[link boost_asio.reference.experimental__wait_for_one_error.operator_lp__rp_.overload3 operator()]``(
       const E & e,
       Args && ...) const;
   ``  [''''&raquo;''' [link boost_asio.reference.experimental__wait_for_one_error.operator_lp__rp_.overload3 more...]]``
@@ -104681,7 +104750,7 @@ If no operation completes with an error, waits for completion of all operations.
   template<
       typename E,
       typename... Args>
-  constexpr constraint_t< !is_same< decay_t< E >, boost::system::error_code >::value &&!is_same< decay_t< E >, std::exception_ptr >::value, cancellation_type_t > operator()(
+  constexpr constraint_t<!is_disposition< E >::value, cancellation_type_t > operator()(
       const E & ,
       Args && ...) const;
 
@@ -104698,7 +104767,7 @@ If no operation completes with an error, waits for completion of all operations.
   template<
       typename E,
       typename... Args>
-  constexpr constraint_t< is_same< decay_t< E >, boost::system::error_code >::value||is_same< decay_t< E >, std::exception_ptr >::value, cancellation_type_t > operator()(
+  constexpr constraint_t< is_disposition< E >::value, cancellation_type_t > operator()(
       const E & e,
       Args && ...) const;
 
@@ -104770,7 +104839,7 @@ If no operation completes without an error, waits for completion of all operatio
   template<
       typename E,
       typename... Args>
-  constexpr constraint_t< !is_same< decay_t< E >, boost::system::error_code >::value &&!is_same< decay_t< E >, std::exception_ptr >::value, cancellation_type_t > ``[link boost_asio.reference.experimental__wait_for_one_success.operator_lp__rp_.overload2 operator()]``(
+  constexpr constraint_t<!is_disposition< E >::value, cancellation_type_t > ``[link boost_asio.reference.experimental__wait_for_one_success.operator_lp__rp_.overload2 operator()]``(
       const E & ,
       Args && ...) const;
   ``  [''''&raquo;''' [link boost_asio.reference.experimental__wait_for_one_success.operator_lp__rp_.overload2 more...]]``
@@ -104778,7 +104847,7 @@ If no operation completes without an error, waits for completion of all operatio
   template<
       typename E,
       typename... Args>
-  constexpr constraint_t< is_same< decay_t< E >, boost::system::error_code >::value||is_same< decay_t< E >, std::exception_ptr >::value, cancellation_type_t > ``[link boost_asio.reference.experimental__wait_for_one_success.operator_lp__rp_.overload3 operator()]``(
+  constexpr constraint_t< is_disposition< E >::value, cancellation_type_t > ``[link boost_asio.reference.experimental__wait_for_one_success.operator_lp__rp_.overload3 operator()]``(
       const E & e,
       Args && ...) const;
   ``  [''''&raquo;''' [link boost_asio.reference.experimental__wait_for_one_success.operator_lp__rp_.overload3 more...]]``
@@ -104803,7 +104872,7 @@ If no operation completes without an error, waits for completion of all operatio
   template<
       typename E,
       typename... Args>
-  constexpr constraint_t< !is_same< decay_t< E >, boost::system::error_code >::value &&!is_same< decay_t< E >, std::exception_ptr >::value, cancellation_type_t > operator()(
+  constexpr constraint_t<!is_disposition< E >::value, cancellation_type_t > operator()(
       const E & ,
       Args && ...) const;
 
@@ -104820,7 +104889,7 @@ If no operation completes without an error, waits for completion of all operatio
   template<
       typename E,
       typename... Args>
-  constexpr constraint_t< is_same< decay_t< E >, boost::system::error_code >::value||is_same< decay_t< E >, std::exception_ptr >::value, cancellation_type_t > operator()(
+  constexpr constraint_t< is_disposition< E >::value, cancellation_type_t > operator()(
       const E & e,
       Args && ...) const;
 
@@ -110306,11 +110375,17 @@ Forwarding function call operator.
   template<
       typename... Args>
   result_of_t< T(Args...)> ``[link boost_asio.reference.immediate_executor_binder.operator_lp__rp_.overload2 operator()]``(
-      Args &&... args) const;
+      Args &&... args);
   ``  [''''&raquo;''' [link boost_asio.reference.immediate_executor_binder.operator_lp__rp_.overload2 more...]]``
 
+  template<
+      typename... Args>
+  result_of_t< T(Args...)> ``[link boost_asio.reference.immediate_executor_binder.operator_lp__rp_.overload3 operator()]``(
+      Args &&... args) const;
+  ``  [''''&raquo;''' [link boost_asio.reference.immediate_executor_binder.operator_lp__rp_.overload3 more...]]``
 
-[section:overload1 immediate_executor_binder::operator() (1 of 2 overloads)]
+
+[section:overload1 immediate_executor_binder::operator() (1 of 3 overloads)]
 
 
 Forwarding function call operator. 
@@ -110327,7 +110402,24 @@ Forwarding function call operator.
 
 
 
-[section:overload2 immediate_executor_binder::operator() (2 of 2 overloads)]
+[section:overload2 immediate_executor_binder::operator() (2 of 3 overloads)]
+
+
+Forwarding function call operator. 
+
+
+  template<
+      typename... Args>
+  result_of_t< T(Args...)> operator()(
+      Args &&... args);
+
+
+
+[endsect]
+
+
+
+[section:overload3 immediate_executor_binder::operator() (3 of 3 overloads)]
 
 
 Forwarding function call operator. 
