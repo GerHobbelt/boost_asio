@@ -1725,7 +1725,7 @@ Do not call this function directly. It is intended for use with the [link boost_
 For example: 
 
   execution::any_executor<execution::blocking_t::possibly_t> ex = ...;
-  auto ex2 = boost::asio::requre(ex, execution::blocking.possibly); 
+  auto ex2 = boost::asio::require(ex, execution::blocking.possibly); 
 
 
 
@@ -3994,7 +3994,7 @@ Do not call this function directly. It is intended for use with the [link boost_
 For example: 
 
   execution::any_executor<execution::blocking_t::possibly_t> ex = ...;
-  auto ex2 = boost::asio::requre(ex, execution::blocking.possibly); 
+  auto ex2 = boost::asio::require(ex, execution::blocking.possibly); 
 
 
 
@@ -17870,7 +17870,7 @@ This function is used to send data on the datagram socket. The function call wil
 
 [variablelist
   
-[[buffers][One ore more data buffers to be sent on the socket.]]
+[[buffers][One or more data buffers to be sent on the socket.]]
 
 ]
 
@@ -17932,7 +17932,7 @@ This function is used to send data on the datagram socket. The function call wil
 
 [variablelist
   
-[[buffers][One ore more data buffers to be sent on the socket.]]
+[[buffers][One or more data buffers to be sent on the socket.]]
 
 [[flags][Flags specifying how the send call is to be made.]]
 
@@ -32097,7 +32097,7 @@ This function is used to send data on the raw socket. The function call will blo
 
 [variablelist
   
-[[buffers][One ore more data buffers to be sent on the socket.]]
+[[buffers][One or more data buffers to be sent on the socket.]]
 
 ]
 
@@ -32159,7 +32159,7 @@ This function is used to send data on the raw socket. The function call will blo
 
 [variablelist
   
-[[buffers][One ore more data buffers to be sent on the socket.]]
+[[buffers][One or more data buffers to be sent on the socket.]]
 
 [[flags][Flags specifying how the send call is to be made.]]
 
@@ -86744,7 +86744,7 @@ Submits a completion token or function object for execution.
 [indexterm1 boost_asio.indexterm.disposition_traits..disposition_traits]
 
 
-Traits type to adapt arbtirary error types as dispositions. 
+Traits type to adapt arbitrary error types as dispositions. 
 
 
   template<
@@ -90313,7 +90313,7 @@ Do not call this function directly. It is intended for use with the [link boost_
 For example: 
 
   execution::any_executor<execution::blocking_t::possibly_t> ex = ...;
-  auto ex2 = boost::asio::requre(ex, execution::blocking.possibly); 
+  auto ex2 = boost::asio::require(ex, execution::blocking.possibly); 
 
 
 
@@ -111379,7 +111379,7 @@ The number of handlers that were executed.
 
 [heading Remarks]
       
-Calling the `run()` function from a thread that is currently calling one of `run()`, `run_one()`, `run_for()`, `run_until()`, `poll()` or `poll_one()` on the same [link boost_asio.reference.io_context `io_context`] object may introduce the potential for deadlock. It is the caller's reponsibility to avoid this.
+Calling the `run()` function from a thread that is currently calling one of `run()`, `run_one()`, `run_for()`, `run_until()`, `poll()` or `poll_one()` on the same [link boost_asio.reference.io_context `io_context`] object may introduce the potential for deadlock. It is the caller's responsibility to avoid this.
 
 The `poll()` function may also be used to dispatch ready handlers, but without blocking. 
 
@@ -111444,7 +111444,7 @@ The number of handlers that were executed. A zero return value implies that the 
 
 [heading Remarks]
       
-Calling the `run_one()` function from a thread that is currently calling one of `run()`, `run_one()`, `run_for()`, `run_until()`, `poll()` or `poll_one()` on the same [link boost_asio.reference.io_context `io_context`] object may introduce the potential for deadlock. It is the caller's reponsibility to avoid this. 
+Calling the `run_one()` function from a thread that is currently calling one of `run()`, `run_one()`, `run_for()`, `run_until()`, `poll()` or `poll_one()` on the same [link boost_asio.reference.io_context `io_context`] object may introduce the potential for deadlock. It is the caller's responsibility to avoid this. 
 
 
 
@@ -130293,7 +130293,7 @@ Trait used for testing whether a type satisfies the requirements of a dispositio
     public integral_constant< bool, automatically_determined >
 
 
-To be a valid disposition, a type must be nothrow default-constructible, nothrow copy-constructible, nothrow copy-assignable, and there must be a specialisation of the [link boost_asio.reference.disposition_traits `disposition_traits`] template for the type that provides the following static member functions: 
+To be a valid disposition, a type must be nothrow default-constructible, nothrow move-constructible, nothrow move-assignable, and there must be a specialisation of the [link boost_asio.reference.disposition_traits `disposition_traits`] template for the type that provides the following static member functions: 
 * `not_an_error:` Takes an argument of type `const T&` and returns a `bool`. 
 
 * `throw_exception:` Takes an argument of type `T`. The caller of this function must not pass a disposition value for which `not_an_error` returns true. This function must not return. 
@@ -157570,6 +157570,13 @@ Verify the peer.
 The thread pool class is an execution context where functions are permitted to run on one of a fixed number of threads.
 
 
+[heading Thread Safety]
+  
+['Distinct] ['objects:] Safe.
+
+['Shared] ['objects:] Safe, with the specific exceptions of the `join()` `wait()` and `notify_fork()` functions. The `join()` and `wait()` functions must not be called at the same time as other calls to `join()` or `wait()` on the same pool. The `notify_fork()` function should not be called while any [link boost_asio.reference.thread_pool `thread_pool`] function, or any function on an I/O object that is associated with the [link boost_asio.reference.thread_pool `thread_pool`], is being called in another thread. (In effect, this means that `notify_fork()` is safe only on a thread pool that has no internal or attached threads at the time.)
+
+
 [heading Submitting tasks to the pool]
   
 
@@ -160394,6 +160401,13 @@ A simple fixed-size thread pool.
 The thread pool class is an execution context where functions are permitted to run on one of a fixed number of threads.
 
 
+[heading Thread Safety]
+  
+['Distinct] ['objects:] Safe.
+
+['Shared] ['objects:] Safe, with the specific exceptions of the `join()` `wait()` and `notify_fork()` functions. The `join()` and `wait()` functions must not be called at the same time as other calls to `join()` or `wait()` on the same pool. The `notify_fork()` function should not be called while any [link boost_asio.reference.thread_pool `thread_pool`] function, or any function on an I/O object that is associated with the [link boost_asio.reference.thread_pool `thread_pool`], is being called in another thread. (In effect, this means that `notify_fork()` is safe only on a thread pool that has no internal or attached threads at the time.)
+
+
 [heading Submitting tasks to the pool]
   
 
@@ -160907,7 +160921,14 @@ Waits for threads to complete.
   void wait();
 
 
-This function blocks until the threads in the pool have completed. If `stop()` is not called prior to `wait()`, the `wait()` call will wait until the pool has no more outstanding work. 
+This function blocks until the threads in the pool have completed. If `stop()` is not called prior to `wait()`, the `wait()` call will wait until the pool has no more outstanding work.
+
+
+[heading Remarks]
+      
+`wait()` is synonymous with `join()`. 
+
+
 
 
 [endsect]
@@ -162962,7 +162983,7 @@ Wrap a function object in a packaged task.
       Function && f) const;
 
 
-The `package` function is used to adapt a function object as a packaged task. When this adapter is passed as a completion token to an asynchronous operation, the result of the function object is retuned via a std::future.
+The `package` function is used to adapt a function object as a packaged task. When this adapter is passed as a completion token to an asynchronous operation, the result of the function object is returned via a std::future.
 
 
 [heading Example]
