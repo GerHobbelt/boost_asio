@@ -1,5 +1,5 @@
 [/
- / Copyright (c) 2003-2024 Christopher M. Kohlhoff (chris at kohlhoff dot com)
+ / Copyright (c) 2003-2025 Christopher M. Kohlhoff (chris at kohlhoff dot com)
  /
  / Distributed under the Boost Software License, Version 1.0. (See accompanying
  / file LICENSE_1_0.txt or copy at http://www.boost.org/LICENSE_1_0.txt)
@@ -21258,9 +21258,31 @@ This constructor initialises a file and opens it.
 
 [[path][The path name identifying the file to be opened.]]
 
-[[open_flags][A set of flags that determine how the file should be opened. ]]
+[[open_flags][A set of flags that determine how the file should be opened.]]
 
 ]
+
+Exactly one of the following `file_base::flags` values must be specified:
+
+
+* flags::read\_only 
+
+* flags::write\_only 
+
+* flags::read\_write
+
+The following flags may be bitwise or-ed in addition:
+
+
+* flags::append 
+
+* flags::create 
+
+* flags::exclusive 
+
+* flags::truncate 
+
+* flags::sync\_all\_on\_write 
 
 
 
@@ -21272,7 +21294,7 @@ This constructor initialises a file and opens it.
 [section:overload4 basic_file::basic_file (4 of 10 overloads)]
 
 
-Construct a [link boost_asio.reference.basic_file `basic_file`] without opening it. 
+Construct and open a [link boost_asio.reference.basic_file `basic_file`]. 
 
 
   template<
@@ -21296,9 +21318,31 @@ This constructor initialises a file and opens it.
 
 [[path][The path name identifying the file to be opened.]]
 
-[[open_flags][A set of flags that determine how the file should be opened. ]]
+[[open_flags][A set of flags that determine how the file should be opened.]]
 
 ]
+
+Exactly one of the following `file_base::flags` values must be specified:
+
+
+* flags::read\_only 
+
+* flags::write\_only 
+
+* flags::read\_write
+
+The following flags may be bitwise or-ed in addition:
+
+
+* flags::append 
+
+* flags::create 
+
+* flags::exclusive 
+
+* flags::truncate 
+
+* flags::sync\_all\_on\_write 
 
 
 
@@ -21331,9 +21375,31 @@ This constructor initialises a file and opens it.
 
 [[path][The path name identifying the file to be opened.]]
 
-[[open_flags][A set of flags that determine how the file should be opened. ]]
+[[open_flags][A set of flags that determine how the file should be opened.]]
 
 ]
+
+Exactly one of the following `file_base::flags` values must be specified:
+
+
+* flags::read\_only 
+
+* flags::write\_only 
+
+* flags::read\_write
+
+The following flags may be bitwise or-ed in addition:
+
+
+* flags::append 
+
+* flags::create 
+
+* flags::exclusive 
+
+* flags::truncate 
+
+* flags::sync\_all\_on\_write 
 
 
 
@@ -21345,7 +21411,7 @@ This constructor initialises a file and opens it.
 [section:overload6 basic_file::basic_file (6 of 10 overloads)]
 
 
-Construct a [link boost_asio.reference.basic_file `basic_file`] without opening it. 
+Construct and open a [link boost_asio.reference.basic_file `basic_file`]. 
 
 
   template<
@@ -21369,9 +21435,31 @@ This constructor initialises a file and opens it.
 
 [[path][The path name identifying the file to be opened.]]
 
-[[open_flags][A set of flags that determine how the file should be opened. ]]
+[[open_flags][A set of flags that determine how the file should be opened.]]
 
 ]
+
+Exactly one of the following `file_base::flags` values must be specified:
+
+
+* flags::read\_only 
+
+* flags::write\_only 
+
+* flags::read\_write
+
+The following flags may be bitwise or-ed in addition:
+
+
+* flags::append 
+
+* flags::create 
+
+* flags::exclusive 
+
+* flags::truncate 
+
+* flags::sync\_all\_on\_write 
 
 
 
@@ -21934,6 +22022,28 @@ This function opens the file so that it will use the specified path.
 
 ]
 
+Exactly one of the following `file_base::flags` values must be specified:
+
+
+* flags::read\_only 
+
+* flags::write\_only 
+
+* flags::read\_write
+
+The following flags may be bitwise or-ed in addition:
+
+
+* flags::append 
+
+* flags::create 
+
+* flags::exclusive 
+
+* flags::truncate 
+
+* flags::sync\_all\_on\_write
+
 
 [heading Example]
   
@@ -21976,6 +22086,36 @@ This function opens the file so that it will use the specified path.
 
 [[open_flags][A set of flags that determine how the file should be opened.]]
 
+]
+
+Exactly one of the following `file_base::flags` values must be specified:
+
+
+* flags::read\_only 
+
+* flags::write\_only 
+
+* flags::read\_write
+
+The following flags may be bitwise or-ed in addition:
+
+
+* flags::append 
+
+* flags::create 
+
+* flags::exclusive 
+
+* flags::truncate 
+
+* flags::sync\_all\_on\_write
+
+
+[heading Parameters]
+    
+
+[variablelist
+  
 [[ec][Set to indicate what error occurred, if any.]]
 
 ]
@@ -22038,6 +22178,28 @@ This function opens the file so that it will use the specified path.
 
 ]
 
+Exactly one of the following `file_base::flags` values must be specified:
+
+
+* flags::read\_only 
+
+* flags::write\_only 
+
+* flags::read\_write
+
+The following flags may be bitwise or-ed in addition:
+
+
+* flags::append 
+
+* flags::create 
+
+* flags::exclusive 
+
+* flags::truncate 
+
+* flags::sync\_all\_on\_write
+
 
 [heading Example]
   
@@ -22083,6 +22245,28 @@ This function opens the file so that it will use the specified path.
 [[ec][Set to indicate what error occurred, if any.]]
 
 ]
+
+Exactly one of the following `file_base::flags` values must be specified:
+
+
+* flags::read\_only 
+
+* flags::write\_only 
+
+* flags::read\_write
+
+The following flags may be bitwise or-ed in addition:
+
+
+* flags::append 
+
+* flags::create 
+
+* flags::exclusive 
+
+* flags::truncate 
+
+* flags::sync\_all\_on\_write
 
 
 [heading Example]
@@ -25187,6 +25371,28 @@ This function opens the file so that it will use the specified path.
 
 ]
 
+Exactly one of the following `file_base::flags` values must be specified:
+
+
+* flags::read\_only 
+
+* flags::write\_only 
+
+* flags::read\_write
+
+The following flags may be bitwise or-ed in addition:
+
+
+* flags::append 
+
+* flags::create 
+
+* flags::exclusive 
+
+* flags::truncate 
+
+* flags::sync\_all\_on\_write
+
 
 [heading Example]
   
@@ -25232,6 +25438,36 @@ This function opens the file so that it will use the specified path.
 
 [[open_flags][A set of flags that determine how the file should be opened.]]
 
+]
+
+Exactly one of the following `file_base::flags` values must be specified:
+
+
+* flags::read\_only 
+
+* flags::write\_only 
+
+* flags::read\_write
+
+The following flags may be bitwise or-ed in addition:
+
+
+* flags::append 
+
+* flags::create 
+
+* flags::exclusive 
+
+* flags::truncate 
+
+* flags::sync\_all\_on\_write
+
+
+[heading Parameters]
+    
+
+[variablelist
+  
 [[ec][Set to indicate what error occurred, if any.]]
 
 ]
@@ -25297,6 +25533,28 @@ This function opens the file so that it will use the specified path.
 
 ]
 
+Exactly one of the following `file_base::flags` values must be specified:
+
+
+* flags::read\_only 
+
+* flags::write\_only 
+
+* flags::read\_write
+
+The following flags may be bitwise or-ed in addition:
+
+
+* flags::append 
+
+* flags::create 
+
+* flags::exclusive 
+
+* flags::truncate 
+
+* flags::sync\_all\_on\_write
+
 
 [heading Example]
   
@@ -25345,6 +25603,28 @@ This function opens the file so that it will use the specified path.
 [[ec][Set to indicate what error occurred, if any.]]
 
 ]
+
+Exactly one of the following `file_base::flags` values must be specified:
+
+
+* flags::read\_only 
+
+* flags::write\_only 
+
+* flags::read\_write
+
+The following flags may be bitwise or-ed in addition:
+
+
+* flags::append 
+
+* flags::create 
+
+* flags::exclusive 
+
+* flags::truncate 
+
+* flags::sync\_all\_on\_write
 
 
 [heading Example]
@@ -58257,6 +58537,28 @@ This function opens the file so that it will use the specified path.
 
 ]
 
+Exactly one of the following `file_base::flags` values must be specified:
+
+
+* flags::read\_only 
+
+* flags::write\_only 
+
+* flags::read\_write
+
+The following flags may be bitwise or-ed in addition:
+
+
+* flags::append 
+
+* flags::create 
+
+* flags::exclusive 
+
+* flags::truncate 
+
+* flags::sync\_all\_on\_write
+
 
 [heading Example]
   
@@ -58302,6 +58604,36 @@ This function opens the file so that it will use the specified path.
 
 [[open_flags][A set of flags that determine how the file should be opened.]]
 
+]
+
+Exactly one of the following `file_base::flags` values must be specified:
+
+
+* flags::read\_only 
+
+* flags::write\_only 
+
+* flags::read\_write
+
+The following flags may be bitwise or-ed in addition:
+
+
+* flags::append 
+
+* flags::create 
+
+* flags::exclusive 
+
+* flags::truncate 
+
+* flags::sync\_all\_on\_write
+
+
+[heading Parameters]
+    
+
+[variablelist
+  
 [[ec][Set to indicate what error occurred, if any.]]
 
 ]
@@ -58367,6 +58699,28 @@ This function opens the file so that it will use the specified path.
 
 ]
 
+Exactly one of the following `file_base::flags` values must be specified:
+
+
+* flags::read\_only 
+
+* flags::write\_only 
+
+* flags::read\_write
+
+The following flags may be bitwise or-ed in addition:
+
+
+* flags::append 
+
+* flags::create 
+
+* flags::exclusive 
+
+* flags::truncate 
+
+* flags::sync\_all\_on\_write
+
 
 [heading Example]
   
@@ -58415,6 +58769,28 @@ This function opens the file so that it will use the specified path.
 [[ec][Set to indicate what error occurred, if any.]]
 
 ]
+
+Exactly one of the following `file_base::flags` values must be specified:
+
+
+* flags::read\_only 
+
+* flags::write\_only 
+
+* flags::read\_write
+
+The following flags may be bitwise or-ed in addition:
+
+
+* flags::append 
+
+* flags::create 
+
+* flags::exclusive 
+
+* flags::truncate 
+
+* flags::sync\_all\_on\_write
 
 
 [heading Example]
