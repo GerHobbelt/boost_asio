@@ -6182,14 +6182,14 @@ The real handler type to be used for the asynchronous operation.
   [
 
     [[link boost_asio.reference.async_result.completion_handler_type [*completion_handler_type]]]
-    [The concrete completion handler type for the specific signature. ]
+    [(Legacy.) The concrete completion handler type for the specific signature. ]
   
   ]
 
   [
 
     [[link boost_asio.reference.async_result.return_type [*return_type]]]
-    [The return type of the initiating function. ]
+    [(Legacy.) The return type of the initiating function. ]
   
   ]
 
@@ -6201,12 +6201,12 @@ The real handler type to be used for the asynchronous operation.
 
   [
     [[link boost_asio.reference.async_result.async_result [*async_result]] [constructor]]
-    [Construct an async result from a given handler. ]
+    [(Legacy.) Construct an async result from a given handler. ]
   ]
   
   [
     [[link boost_asio.reference.async_result.get [*get]]]
-    [Obtain the value to be returned from the initiating function. ]
+    [(Legacy.) Obtain the value to be returned from the initiating function. ]
   ]
   
   [
@@ -6216,20 +6216,39 @@ The real handler type to be used for the asynchronous operation.
   
 ]
 
-The [link boost_asio.reference.async_result `async_result`] traits class is used for determining:
+The [link boost_asio.reference.async_result `async_result`] trait is a customisation point that is used within the initiating function for an [link boost_asio.overview.model.async_ops asynchronous operation]. The trait combines:
+
+
+* the completion signature (or signatures) that describe the arguments that an asynchronous operation will pass to a completion handler;
+
+
+* the [link boost_asio.overview.model.completion_tokens completion token] type supplied by the caller; and
+
+
+* the operation's internal implementation.
+
+Specialisations of the trait must satisfy the async\_result\_requirements, and are reponsible for determining:
 
 
 * the concrete completion handler type to be called at the end of the asynchronous operation;
 
 
-* the initiating function return type; and
+* the initiating function return type;
 
 
-* how the return value of the initiating function is obtained.
+* how the return value of the initiating function is obtained; and
 
-The trait allows the handler and return types to be determined at the point where the specific completion handler signature is known.
 
-This template may be specialised for user-defined completion token types. The primary template assumes that the CompletionToken is the completion handler. 
+* how and when to launch the operation by invoking the supplied initiation function object.
+
+This template may be specialised for user-defined completion token types. The primary template assumes that the CompletionToken is the already a concrete completion handler.
+
+
+[heading Remarks]
+      
+For backwards compatibility, the primary template implements member types and functions that are associated with legacy forms of the [link boost_asio.reference.async_result `async_result`] trait. These are annotated as "Legacy" in the documentation below. User specialisations of this trait do not need to implement these in order to satisfy the async\_result\_requirements.
+
+In general, implementers of asynchronous operations should use the async\_initiate function rather than using the [link boost_asio.reference.async_result `async_result`] trait directly. 
 
 
 [heading Requirements]
@@ -10341,14 +10360,14 @@ An interface for customising the behaviour of an initiating function.
   [
 
     [[link boost_asio.reference.async_result.completion_handler_type [*completion_handler_type]]]
-    [The concrete completion handler type for the specific signature. ]
+    [(Legacy.) The concrete completion handler type for the specific signature. ]
   
   ]
 
   [
 
     [[link boost_asio.reference.async_result.return_type [*return_type]]]
-    [The return type of the initiating function. ]
+    [(Legacy.) The return type of the initiating function. ]
   
   ]
 
@@ -10360,12 +10379,12 @@ An interface for customising the behaviour of an initiating function.
 
   [
     [[link boost_asio.reference.async_result.async_result [*async_result]] [constructor]]
-    [Construct an async result from a given handler. ]
+    [(Legacy.) Construct an async result from a given handler. ]
   ]
   
   [
     [[link boost_asio.reference.async_result.get [*get]]]
-    [Obtain the value to be returned from the initiating function. ]
+    [(Legacy.) Obtain the value to be returned from the initiating function. ]
   ]
   
   [
@@ -10375,20 +10394,39 @@ An interface for customising the behaviour of an initiating function.
   
 ]
 
-The [link boost_asio.reference.async_result `async_result`] traits class is used for determining:
+The [link boost_asio.reference.async_result `async_result`] trait is a customisation point that is used within the initiating function for an [link boost_asio.overview.model.async_ops asynchronous operation]. The trait combines:
+
+
+* the completion signature (or signatures) that describe the arguments that an asynchronous operation will pass to a completion handler;
+
+
+* the [link boost_asio.overview.model.completion_tokens completion token] type supplied by the caller; and
+
+
+* the operation's internal implementation.
+
+Specialisations of the trait must satisfy the async\_result\_requirements, and are reponsible for determining:
 
 
 * the concrete completion handler type to be called at the end of the asynchronous operation;
 
 
-* the initiating function return type; and
+* the initiating function return type;
 
 
-* how the return value of the initiating function is obtained.
+* how the return value of the initiating function is obtained; and
 
-The trait allows the handler and return types to be determined at the point where the specific completion handler signature is known.
 
-This template may be specialised for user-defined completion token types. The primary template assumes that the CompletionToken is the completion handler. 
+* how and when to launch the operation by invoking the supplied initiation function object.
+
+This template may be specialised for user-defined completion token types. The primary template assumes that the CompletionToken is the already a concrete completion handler.
+
+
+[heading Remarks]
+      
+For backwards compatibility, the primary template implements member types and functions that are associated with legacy forms of the [link boost_asio.reference.async_result `async_result`] trait. These are annotated as "Legacy" in the documentation below. User specialisations of this trait do not need to implement these in order to satisfy the async\_result\_requirements.
+
+In general, implementers of asynchronous operations should use the async\_initiate function rather than using the [link boost_asio.reference.async_result `async_result`] trait directly. 
 
 [heading Requirements]
 
@@ -10400,7 +10438,7 @@ This template may be specialised for user-defined completion token types. The pr
 [section:async_result async_result::async_result]
 
 [indexterm2 boost_asio.indexterm.async_result.async_result..async_result..async_result] 
-Construct an async result from a given handler. 
+(Legacy.) Construct an async result from a given handler. 
 
 
   async_result(
@@ -10417,7 +10455,7 @@ When using a specalised [link boost_asio.reference.async_result `async_result`],
 [section:completion_handler_type async_result::completion_handler_type]
 
 [indexterm2 boost_asio.indexterm.async_result.completion_handler_type..completion_handler_type..async_result] 
-The concrete completion handler type for the specific signature. 
+(Legacy.) The concrete completion handler type for the specific signature. 
 
 
   typedef CompletionToken completion_handler_type;
@@ -10438,7 +10476,7 @@ The concrete completion handler type for the specific signature.
 [section:get async_result::get]
 
 [indexterm2 boost_asio.indexterm.async_result.get..get..async_result] 
-Obtain the value to be returned from the initiating function. 
+(Legacy.) Obtain the value to be returned from the initiating function. 
 
 
   return_type get();
@@ -10473,7 +10511,7 @@ Initiate the asynchronous operation that will produce the result, and obtain the
 [section:return_type async_result::return_type]
 
 [indexterm2 boost_asio.indexterm.async_result.return_type..return_type..async_result] 
-The return type of the initiating function. 
+(Legacy.) The return type of the initiating function. 
 
 
   typedef void return_type;
@@ -10483,121 +10521,6 @@ The return type of the initiating function.
 [heading Requirements]
 
 ['Header: ][^boost/asio/async_result.hpp]
-
-['Convenience header: ][^boost/asio.hpp]
-
-
-[endsect]
-
-
-
-[endsect]
-
-[section:async_result_lt__basic_yield_context_lt__Executor__gt__comma__Signature__gt_ async_result< basic_yield_context< Executor >, Signature >]
-
-[indexterm1 boost_asio.indexterm.async_result_lt__basic_yield_context_lt__Executor__gt__comma__Signature__gt_..async_result< basic_yield_context< Executor >, Signature >]
-
-
-
-  template<
-      typename ``[link boost_asio.reference.Executor1 Executor]``,
-      typename Signature>
-  class async_result< basic_yield_context< Executor >, Signature >
-
-
-[heading Types]
-[table
-  [[Name][Description]]
-
-  [
-
-    [[link boost_asio.reference.async_result_lt__basic_yield_context_lt__Executor__gt__comma__Signature__gt___suspend_with_helper [*async_result< basic_yield_context< Executor >, Signature >::suspend_with_helper]]]
-    []
-  
-  ]
-
-  [
-
-    [[link boost_asio.reference.async_result_lt__basic_yield_context_lt__Executor__gt__comma__Signature__gt_.handler_type [*handler_type]]]
-    []
-  
-  ]
-
-  [
-
-    [[link boost_asio.reference.async_result_lt__basic_yield_context_lt__Executor__gt__comma__Signature__gt_.return_type [*return_type]]]
-    []
-  
-  ]
-
-]
-
-[heading Member Functions]
-[table
-  [[Name][Description]]
-
-  [
-    [[link boost_asio.reference.async_result_lt__basic_yield_context_lt__Executor__gt__comma__Signature__gt_.initiate [*initiate]] [static]]
-    []
-  ]
-  
-]
-
-[heading Requirements]
-
-['Header: ][^boost/asio/impl/spawn.hpp]
-
-['Convenience header: ][^boost/asio.hpp]
-
-
-[section:handler_type async_result< basic_yield_context< Executor >, Signature >::handler_type]
-
-[indexterm2 boost_asio.indexterm.async_result_lt__basic_yield_context_lt__Executor__gt__comma__Signature__gt_.handler_type..handler_type..async_result< basic_yield_context< Executor >, Signature >] 
-
-  typedef detail::spawn_handler< Executor, Signature > handler_type;
-
-
-
-[heading Requirements]
-
-['Header: ][^boost/asio/impl/spawn.hpp]
-
-['Convenience header: ][^boost/asio.hpp]
-
-
-[endsect]
-
-
-
-[section:initiate async_result< basic_yield_context< Executor >, Signature >::initiate]
-
-[indexterm2 boost_asio.indexterm.async_result_lt__basic_yield_context_lt__Executor__gt__comma__Signature__gt_.initiate..initiate..async_result< basic_yield_context< Executor >, Signature >] 
-
-  template<
-      typename Initiation,
-      typename... InitArgs>
-  static return_type initiate(
-      Initiation && init,
-      const basic_yield_context< Executor > & yield,
-      InitArgs &&... init_args);
-
-
-
-[endsect]
-
-
-
-[section:return_type async_result< basic_yield_context< Executor >, Signature >::return_type]
-
-[indexterm2 boost_asio.indexterm.async_result_lt__basic_yield_context_lt__Executor__gt__comma__Signature__gt_.return_type..return_type..async_result< basic_yield_context< Executor >, Signature >] 
-
-  typedef handler_type::return_type return_type;
-
-
-
-[heading Requirements]
-
-['Header: ][^boost/asio/impl/spawn.hpp]
 
 ['Convenience header: ][^boost/asio.hpp]
 
@@ -72624,27 +72547,75 @@ Create a new non-modifiable buffer from a contiguous container.
       constraint_t< !is_convertible< T, mutable_buffer >::value, defaulted_constraint >  = defaulted_constraint());
   ``  [''''&raquo;''' [link boost_asio.reference.buffer.overload34 more...]]``
 
-Obtain a buffer representing the entire registered buffer. 
+Create a new modifiable buffer from a span. 
 
-  mutable_registered_buffer ``[link boost_asio.reference.buffer.overload35 buffer]``(
-      const mutable_registered_buffer & b);
+  template<
+      template< typename, std::size_t > class Span,
+      typename T,
+      std::size_t Extent>
+  mutable_buffer ``[link boost_asio.reference.buffer.overload35 buffer]``(
+      const Span< T, Extent > & span,
+      constraint_t< !is_const< T >::value, defaulted_constraint >  = defaulted_constraint(),
+      constraint_t< sizeof(T)==1, defaulted_constraint >  = defaulted_constraint(),
+      constraint_t< is_same< decltype(span.subspan(0, 0)), Span< T, static_cast< std::size_t >(-1)> >::value, defaulted_constraint >  = defaulted_constraint());
   ``  [''''&raquo;''' [link boost_asio.reference.buffer.overload35 more...]]``
 
-  const_registered_buffer ``[link boost_asio.reference.buffer.overload36 buffer]``(
-      const const_registered_buffer & b);
+  template<
+      template< typename, std::size_t > class Span,
+      typename T,
+      std::size_t Extent>
+  mutable_buffer ``[link boost_asio.reference.buffer.overload36 buffer]``(
+      const Span< T, Extent > & span,
+      std::size_t max_size_in_bytes,
+      constraint_t< !is_const< T >::value, defaulted_constraint >  = defaulted_constraint(),
+      constraint_t< sizeof(T)==1, defaulted_constraint >  = defaulted_constraint(),
+      constraint_t< is_same< decltype(span.subspan(0, 0)), Span< T, static_cast< std::size_t >(-1)> >::value, defaulted_constraint >  = defaulted_constraint());
   ``  [''''&raquo;''' [link boost_asio.reference.buffer.overload36 more...]]``
+
+Create a new non-modifiable buffer from a span. 
+
+  template<
+      template< typename, std::size_t > class Span,
+      typename T,
+      std::size_t Extent>
+  const_buffer ``[link boost_asio.reference.buffer.overload37 buffer]``(
+      const Span< const T, Extent > & span,
+      constraint_t< sizeof(T)==1, defaulted_constraint >  = defaulted_constraint(),
+      constraint_t< is_same< decltype(span.subspan(0, 0)), Span< T, static_cast< std::size_t >(-1)> >::value, defaulted_constraint >  = defaulted_constraint());
+  ``  [''''&raquo;''' [link boost_asio.reference.buffer.overload37 more...]]``
+
+  template<
+      template< typename, std::size_t > class Span,
+      typename T,
+      std::size_t Extent>
+  const_buffer ``[link boost_asio.reference.buffer.overload38 buffer]``(
+      const Span< const T, Extent > & span,
+      std::size_t max_size_in_bytes,
+      constraint_t< sizeof(T)==1, defaulted_constraint >  = defaulted_constraint(),
+      constraint_t< is_same< decltype(span.subspan(0, 0)), Span< T, static_cast< std::size_t >(-1)> >::value, defaulted_constraint >  = defaulted_constraint());
+  ``  [''''&raquo;''' [link boost_asio.reference.buffer.overload38 more...]]``
+
+Obtain a buffer representing the entire registered buffer. 
+
+  mutable_registered_buffer ``[link boost_asio.reference.buffer.overload39 buffer]``(
+      const mutable_registered_buffer & b);
+  ``  [''''&raquo;''' [link boost_asio.reference.buffer.overload39 more...]]``
+
+  const_registered_buffer ``[link boost_asio.reference.buffer.overload40 buffer]``(
+      const const_registered_buffer & b);
+  ``  [''''&raquo;''' [link boost_asio.reference.buffer.overload40 more...]]``
 
 Obtain a buffer representing part of a registered buffer. 
 
-  mutable_registered_buffer ``[link boost_asio.reference.buffer.overload37 buffer]``(
+  mutable_registered_buffer ``[link boost_asio.reference.buffer.overload41 buffer]``(
       const mutable_registered_buffer & b,
       std::size_t n);
-  ``  [''''&raquo;''' [link boost_asio.reference.buffer.overload37 more...]]``
+  ``  [''''&raquo;''' [link boost_asio.reference.buffer.overload41 more...]]``
 
-  const_registered_buffer ``[link boost_asio.reference.buffer.overload38 buffer]``(
+  const_registered_buffer ``[link boost_asio.reference.buffer.overload42 buffer]``(
       const const_registered_buffer & b,
       std::size_t n);
-  ``  [''''&raquo;''' [link boost_asio.reference.buffer.overload38 more...]]``
+  ``  [''''&raquo;''' [link boost_asio.reference.buffer.overload42 more...]]``
 
 A buffer object represents a contiguous region of memory as a 2-tuple consisting of a pointer and size in bytes. A tuple of the form `{void*, size_t}` specifies a mutable (modifiable) region of memory. Similarly, a tuple of the form `{const void*, size_t}` specifies a const (non-modifiable) region of memory. These two forms correspond to the classes [link boost_asio.reference.mutable_buffer `mutable_buffer`] and [link boost_asio.reference.const_buffer `const_buffer`], respectively. To mirror C++'s conversion rules, a [link boost_asio.reference.mutable_buffer `mutable_buffer`] is implicitly convertible to a [link boost_asio.reference.const_buffer `const_buffer`], and the opposite conversion is not permitted.
 
@@ -72848,7 +72819,7 @@ Note that the memory associated with a buffer literal is valid for the lifetime 
 ['Convenience header: ][^boost/asio.hpp]
 
 
-[section:overload1 buffer (1 of 38 overloads)]
+[section:overload1 buffer (1 of 42 overloads)]
 
 
 Create a new modifiable buffer from an existing buffer. 
@@ -72870,7 +72841,7 @@ Create a new modifiable buffer from an existing buffer.
 
 
 
-[section:overload2 buffer (2 of 38 overloads)]
+[section:overload2 buffer (2 of 42 overloads)]
 
 
 Create a new modifiable buffer from an existing buffer. 
@@ -72900,7 +72871,7 @@ A [link boost_asio.reference.mutable_buffer `mutable_buffer`] value equivalent t
 
 
 
-[section:overload3 buffer (3 of 38 overloads)]
+[section:overload3 buffer (3 of 42 overloads)]
 
 
 Create a new non-modifiable buffer from an existing buffer. 
@@ -72922,7 +72893,7 @@ Create a new non-modifiable buffer from an existing buffer.
 
 
 
-[section:overload4 buffer (4 of 38 overloads)]
+[section:overload4 buffer (4 of 42 overloads)]
 
 
 Create a new non-modifiable buffer from an existing buffer. 
@@ -72952,7 +72923,7 @@ A [link boost_asio.reference.const_buffer `const_buffer`] value equivalent to:
 
 
 
-[section:overload5 buffer (5 of 38 overloads)]
+[section:overload5 buffer (5 of 42 overloads)]
 
 
 Create a new modifiable buffer that represents the given memory range. 
@@ -72975,7 +72946,7 @@ Create a new modifiable buffer that represents the given memory range.
 
 
 
-[section:overload6 buffer (6 of 38 overloads)]
+[section:overload6 buffer (6 of 42 overloads)]
 
 
 Create a new non-modifiable buffer that represents the given memory range. 
@@ -72998,7 +72969,7 @@ Create a new non-modifiable buffer that represents the given memory range.
 
 
 
-[section:overload7 buffer (7 of 38 overloads)]
+[section:overload7 buffer (7 of 42 overloads)]
 
 
 Create a new modifiable buffer that represents the given POD array. 
@@ -73030,7 +73001,7 @@ A [link boost_asio.reference.mutable_buffer `mutable_buffer`] value equivalent t
 
 
 
-[section:overload8 buffer (8 of 38 overloads)]
+[section:overload8 buffer (8 of 42 overloads)]
 
 
 Create a new modifiable buffer that represents the given POD array. 
@@ -73063,7 +73034,7 @@ A [link boost_asio.reference.mutable_buffer `mutable_buffer`] value equivalent t
 
 
 
-[section:overload9 buffer (9 of 38 overloads)]
+[section:overload9 buffer (9 of 42 overloads)]
 
 
 Create a new non-modifiable buffer that represents the given POD array. 
@@ -73095,7 +73066,7 @@ A [link boost_asio.reference.const_buffer `const_buffer`] value equivalent to:
 
 
 
-[section:overload10 buffer (10 of 38 overloads)]
+[section:overload10 buffer (10 of 42 overloads)]
 
 
 Create a new non-modifiable buffer that represents the given POD array. 
@@ -73128,7 +73099,7 @@ A [link boost_asio.reference.const_buffer `const_buffer`] value equivalent to:
 
 
 
-[section:overload11 buffer (11 of 38 overloads)]
+[section:overload11 buffer (11 of 42 overloads)]
 
 
 Create a new modifiable buffer that represents the given POD array. 
@@ -73160,7 +73131,7 @@ A [link boost_asio.reference.mutable_buffer `mutable_buffer`] value equivalent t
 
 
 
-[section:overload12 buffer (12 of 38 overloads)]
+[section:overload12 buffer (12 of 42 overloads)]
 
 
 Create a new modifiable buffer that represents the given POD array. 
@@ -73193,7 +73164,7 @@ A [link boost_asio.reference.mutable_buffer `mutable_buffer`] value equivalent t
 
 
 
-[section:overload13 buffer (13 of 38 overloads)]
+[section:overload13 buffer (13 of 42 overloads)]
 
 
 Create a new non-modifiable buffer that represents the given POD array. 
@@ -73225,7 +73196,7 @@ A [link boost_asio.reference.const_buffer `const_buffer`] value equivalent to:
 
 
 
-[section:overload14 buffer (14 of 38 overloads)]
+[section:overload14 buffer (14 of 42 overloads)]
 
 
 Create a new non-modifiable buffer that represents the given POD array. 
@@ -73258,7 +73229,7 @@ A [link boost_asio.reference.const_buffer `const_buffer`] value equivalent to:
 
 
 
-[section:overload15 buffer (15 of 38 overloads)]
+[section:overload15 buffer (15 of 42 overloads)]
 
 
 Create a new modifiable buffer that represents the given POD array. 
@@ -73290,7 +73261,7 @@ A [link boost_asio.reference.mutable_buffer `mutable_buffer`] value equivalent t
 
 
 
-[section:overload16 buffer (16 of 38 overloads)]
+[section:overload16 buffer (16 of 42 overloads)]
 
 
 Create a new modifiable buffer that represents the given POD array. 
@@ -73323,7 +73294,7 @@ A [link boost_asio.reference.mutable_buffer `mutable_buffer`] value equivalent t
 
 
 
-[section:overload17 buffer (17 of 38 overloads)]
+[section:overload17 buffer (17 of 42 overloads)]
 
 
 Create a new non-modifiable buffer that represents the given POD array. 
@@ -73355,7 +73326,7 @@ A [link boost_asio.reference.const_buffer `const_buffer`] value equivalent to:
 
 
 
-[section:overload18 buffer (18 of 38 overloads)]
+[section:overload18 buffer (18 of 42 overloads)]
 
 
 Create a new non-modifiable buffer that represents the given POD array. 
@@ -73388,7 +73359,7 @@ A [link boost_asio.reference.const_buffer `const_buffer`] value equivalent to:
 
 
 
-[section:overload19 buffer (19 of 38 overloads)]
+[section:overload19 buffer (19 of 42 overloads)]
 
 
 Create a new modifiable buffer that represents the given POD vector. 
@@ -73425,7 +73396,7 @@ The buffer is invalidated by any vector operation that would also invalidate ite
 
 
 
-[section:overload20 buffer (20 of 38 overloads)]
+[section:overload20 buffer (20 of 42 overloads)]
 
 
 Create a new modifiable buffer that represents the given POD vector. 
@@ -73463,7 +73434,7 @@ The buffer is invalidated by any vector operation that would also invalidate ite
 
 
 
-[section:overload21 buffer (21 of 38 overloads)]
+[section:overload21 buffer (21 of 42 overloads)]
 
 
 Create a new non-modifiable buffer that represents the given POD vector. 
@@ -73500,7 +73471,7 @@ The buffer is invalidated by any vector operation that would also invalidate ite
 
 
 
-[section:overload22 buffer (22 of 38 overloads)]
+[section:overload22 buffer (22 of 42 overloads)]
 
 
 Create a new non-modifiable buffer that represents the given POD vector. 
@@ -73538,7 +73509,7 @@ The buffer is invalidated by any vector operation that would also invalidate ite
 
 
 
-[section:overload23 buffer (23 of 38 overloads)]
+[section:overload23 buffer (23 of 42 overloads)]
 
 
 Create a new modifiable buffer that represents the given string. 
@@ -73569,7 +73540,7 @@ The buffer is invalidated by any non-const operation called on the given string 
 
 
 
-[section:overload24 buffer (24 of 38 overloads)]
+[section:overload24 buffer (24 of 42 overloads)]
 
 
 Create a new modifiable buffer that represents the given string. 
@@ -73608,7 +73579,7 @@ The buffer is invalidated by any non-const operation called on the given string 
 
 
 
-[section:overload25 buffer (25 of 38 overloads)]
+[section:overload25 buffer (25 of 42 overloads)]
 
 
 Create a new non-modifiable buffer that represents the given string. 
@@ -73639,7 +73610,7 @@ The buffer is invalidated by any non-const operation called on the given string 
 
 
 
-[section:overload26 buffer (26 of 38 overloads)]
+[section:overload26 buffer (26 of 42 overloads)]
 
 
 Create a new non-modifiable buffer that represents the given string. 
@@ -73678,7 +73649,7 @@ The buffer is invalidated by any non-const operation called on the given string 
 
 
 
-[section:overload27 buffer (27 of 38 overloads)]
+[section:overload27 buffer (27 of 42 overloads)]
 
 
 Create a new non-modifiable buffer that represents the given string\_view. 
@@ -73703,7 +73674,7 @@ Create a new non-modifiable buffer that represents the given string\_view.
 
 
 
-[section:overload28 buffer (28 of 38 overloads)]
+[section:overload28 buffer (28 of 42 overloads)]
 
 
 Create a new non-modifiable buffer that represents the given string. 
@@ -73736,7 +73707,7 @@ A [link boost_asio.reference.mutable_buffer `mutable_buffer`] value equivalent t
 
 
 
-[section:overload29 buffer (29 of 38 overloads)]
+[section:overload29 buffer (29 of 42 overloads)]
 
 
 Create a new modifiable buffer from a contiguous container. 
@@ -73771,7 +73742,7 @@ A [link boost_asio.reference.mutable_buffer `mutable_buffer`] value equivalent t
 
 
 
-[section:overload30 buffer (30 of 38 overloads)]
+[section:overload30 buffer (30 of 42 overloads)]
 
 
 Create a new modifiable buffer from a contiguous container. 
@@ -73809,7 +73780,7 @@ A [link boost_asio.reference.mutable_buffer `mutable_buffer`] value equivalent t
 
 
 
-[section:overload31 buffer (31 of 38 overloads)]
+[section:overload31 buffer (31 of 42 overloads)]
 
 
 Create a new non-modifiable buffer from a contiguous container. 
@@ -73844,7 +73815,7 @@ A [link boost_asio.reference.const_buffer `const_buffer`] value equivalent to:
 
 
 
-[section:overload32 buffer (32 of 38 overloads)]
+[section:overload32 buffer (32 of 42 overloads)]
 
 
 Create a new non-modifiable buffer from a contiguous container. 
@@ -73882,7 +73853,7 @@ A [link boost_asio.reference.const_buffer `const_buffer`] value equivalent to:
 
 
 
-[section:overload33 buffer (33 of 38 overloads)]
+[section:overload33 buffer (33 of 42 overloads)]
 
 
 Create a new non-modifiable buffer from a contiguous container. 
@@ -73916,7 +73887,7 @@ A [link boost_asio.reference.const_buffer `const_buffer`] value equivalent to:
 
 
 
-[section:overload34 buffer (34 of 38 overloads)]
+[section:overload34 buffer (34 of 42 overloads)]
 
 
 Create a new non-modifiable buffer from a contiguous container. 
@@ -73953,7 +73924,139 @@ A [link boost_asio.reference.const_buffer `const_buffer`] value equivalent to:
 
 
 
-[section:overload35 buffer (35 of 38 overloads)]
+[section:overload35 buffer (35 of 42 overloads)]
+
+
+Create a new modifiable buffer from a span. 
+
+
+  template<
+      template< typename, std::size_t > class Span,
+      typename T,
+      std::size_t Extent>
+  mutable_buffer buffer(
+      const Span< T, Extent > & span,
+      constraint_t< !is_const< T >::value, defaulted_constraint >  = defaulted_constraint(),
+      constraint_t< sizeof(T)==1, defaulted_constraint >  = defaulted_constraint(),
+      constraint_t< is_same< decltype(span.subspan(0, 0)), Span< T, static_cast< std::size_t >(-1)> >::value, defaulted_constraint >  = defaulted_constraint());
+
+
+
+[heading Return Value]
+      
+`mutable_buffer(span)`. 
+
+
+
+
+[endsect]
+
+
+
+[section:overload36 buffer (36 of 42 overloads)]
+
+
+Create a new modifiable buffer from a span. 
+
+
+  template<
+      template< typename, std::size_t > class Span,
+      typename T,
+      std::size_t Extent>
+  mutable_buffer buffer(
+      const Span< T, Extent > & span,
+      std::size_t max_size_in_bytes,
+      constraint_t< !is_const< T >::value, defaulted_constraint >  = defaulted_constraint(),
+      constraint_t< sizeof(T)==1, defaulted_constraint >  = defaulted_constraint(),
+      constraint_t< is_same< decltype(span.subspan(0, 0)), Span< T, static_cast< std::size_t >(-1)> >::value, defaulted_constraint >  = defaulted_constraint());
+
+
+
+[heading Return Value]
+      
+A [link boost_asio.reference.mutable_buffer `mutable_buffer`] value equivalent to: 
+
+  mutable_buffer b(span);
+  mutable_buffer(
+      b.data(),
+      min(b.size(), max_size_in_bytes)); 
+
+
+
+
+
+
+
+[endsect]
+
+
+
+[section:overload37 buffer (37 of 42 overloads)]
+
+
+Create a new non-modifiable buffer from a span. 
+
+
+  template<
+      template< typename, std::size_t > class Span,
+      typename T,
+      std::size_t Extent>
+  const_buffer buffer(
+      const Span< const T, Extent > & span,
+      constraint_t< sizeof(T)==1, defaulted_constraint >  = defaulted_constraint(),
+      constraint_t< is_same< decltype(span.subspan(0, 0)), Span< T, static_cast< std::size_t >(-1)> >::value, defaulted_constraint >  = defaulted_constraint());
+
+
+
+[heading Return Value]
+      
+`const_buffer(span)`. 
+
+
+
+
+[endsect]
+
+
+
+[section:overload38 buffer (38 of 42 overloads)]
+
+
+Create a new non-modifiable buffer from a span. 
+
+
+  template<
+      template< typename, std::size_t > class Span,
+      typename T,
+      std::size_t Extent>
+  const_buffer buffer(
+      const Span< const T, Extent > & span,
+      std::size_t max_size_in_bytes,
+      constraint_t< sizeof(T)==1, defaulted_constraint >  = defaulted_constraint(),
+      constraint_t< is_same< decltype(span.subspan(0, 0)), Span< T, static_cast< std::size_t >(-1)> >::value, defaulted_constraint >  = defaulted_constraint());
+
+
+
+[heading Return Value]
+      
+A [link boost_asio.reference.const_buffer `const_buffer`] value equivalent to: 
+
+  const_buffer b1(b);
+  const_buffer(
+      b1.data(),
+      min(b1.size(), max_size_in_bytes)); 
+
+
+
+
+
+
+
+[endsect]
+
+
+
+[section:overload39 buffer (39 of 42 overloads)]
 
 
 Obtain a buffer representing the entire registered buffer. 
@@ -73968,7 +74071,7 @@ Obtain a buffer representing the entire registered buffer.
 
 
 
-[section:overload36 buffer (36 of 38 overloads)]
+[section:overload40 buffer (40 of 42 overloads)]
 
 
 Obtain a buffer representing the entire registered buffer. 
@@ -73983,7 +74086,7 @@ Obtain a buffer representing the entire registered buffer.
 
 
 
-[section:overload37 buffer (37 of 38 overloads)]
+[section:overload41 buffer (41 of 42 overloads)]
 
 
 Obtain a buffer representing part of a registered buffer. 
@@ -73999,7 +74102,7 @@ Obtain a buffer representing part of a registered buffer.
 
 
 
-[section:overload38 buffer (38 of 38 overloads)]
+[section:overload42 buffer (42 of 42 overloads)]
 
 
 Obtain a buffer representing part of a registered buffer. 
@@ -74658,7 +74761,7 @@ Get an iterator to the first element in a buffer sequence.
   ``  [''''&raquo;''' [link boost_asio.reference.buffer_sequence_begin.overload2 more...]]``
 
   template<
-      typename ``[link boost_asio.reference.ConvertibleToBuffer ConvertibleToBuffer]``>
+      typename ConvertibleToBuffer>
   const ConvertibleToBuffer * ``[link boost_asio.reference.buffer_sequence_begin.overload3 buffer_sequence_begin]``(
       const ConvertibleToBuffer & b,
       constraint_t< !is_convertible< const ConvertibleToBuffer *, const mutable_buffer * >::value >  = 0,
@@ -74746,7 +74849,7 @@ Get an iterator to the first element in a buffer sequence.
 
 
   template<
-      typename ``[link boost_asio.reference.ConvertibleToBuffer ConvertibleToBuffer]``>
+      typename ConvertibleToBuffer>
   const ConvertibleToBuffer * buffer_sequence_begin(
       const ConvertibleToBuffer & b,
       constraint_t< !is_convertible< const ConvertibleToBuffer *, const mutable_buffer * >::value >  = 0,
@@ -74856,7 +74959,7 @@ Get an iterator to one past the end element in a buffer sequence.
   ``  [''''&raquo;''' [link boost_asio.reference.buffer_sequence_end.overload2 more...]]``
 
   template<
-      typename ``[link boost_asio.reference.ConvertibleToBuffer ConvertibleToBuffer]``>
+      typename ConvertibleToBuffer>
   const ConvertibleToBuffer * ``[link boost_asio.reference.buffer_sequence_end.overload3 buffer_sequence_end]``(
       const ConvertibleToBuffer & b,
       constraint_t< !is_convertible< const ConvertibleToBuffer *, const mutable_buffer * >::value >  = 0,
@@ -74944,7 +75047,7 @@ Get an iterator to one past the end element in a buffer sequence.
 
 
   template<
-      typename ``[link boost_asio.reference.ConvertibleToBuffer ConvertibleToBuffer]``>
+      typename ConvertibleToBuffer>
   const ConvertibleToBuffer * buffer_sequence_end(
       const ConvertibleToBuffer & b,
       constraint_t< !is_convertible< const ConvertibleToBuffer *, const mutable_buffer * >::value >  = 0,
@@ -83618,9 +83721,9 @@ Construct a buffer from a span of bytes.
 
 
   template<
-      template< typename, std::size_t > class ``[link boost_asio.reference.Span Span]``,
+      template< typename, std::size_t > class Span,
       typename T,
-      std::size_t ``[link boost_asio.reference.Extent Extent]``>
+      std::size_t Extent>
   ``[link boost_asio.reference.const_buffer.const_buffer.overload4 const_buffer]``(
       const Span< T, Extent > & span,
       constraint_t< sizeof(T)==1, defaulted_constraint >  = defaulted_constraint(),
@@ -83680,9 +83783,9 @@ Construct a buffer from a span of bytes.
 
 
   template<
-      template< typename, std::size_t > class ``[link boost_asio.reference.Span Span]``,
+      template< typename, std::size_t > class Span,
       typename T,
-      std::size_t ``[link boost_asio.reference.Extent Extent]``>
+      std::size_t Extent>
   const_buffer(
       const Span< T, Extent > & span,
       constraint_t< sizeof(T)==1, defaulted_constraint >  = defaulted_constraint(),
@@ -100910,7 +101013,7 @@ The [link boost_asio.reference.experimental__basic_concurrent_channel `experimen
 Template type alias for common use of channel. 
 
 
-  typedef typename detail::channel_type< ExecutorOrSignature >::template inner< Signatures... >::type channel;
+  typedef basic_channel< specified_executor_or_any_io_executor, channel_traits<>, signatures... > channel;
 
 
 [heading Types]
@@ -100919,12 +101022,178 @@ Template type alias for common use of channel.
 
   [
 
-    [[link boost_asio.reference.experimental__detail__channel_type__inner [*inner]]]
-    []
+    [[link boost_asio.reference.experimental__basic_channel__rebind_executor [*rebind_executor]]]
+    [Rebinds the channel type to another executor. ]
+  
+  ]
+
+  [
+
+    [[link boost_asio.reference.experimental__basic_channel.executor_type [*executor_type]]]
+    [The type of the executor associated with the channel. ]
+  
+  ]
+
+  [
+
+    [[link boost_asio.reference.experimental__basic_channel.traits_type [*traits_type]]]
+    [The traits type associated with the channel. ]
   
   ]
 
 ]
+
+[heading Member Functions]
+[table
+  [[Name][Description]]
+
+  [
+    [[link boost_asio.reference.experimental__basic_channel.async_receive [*async_receive]]]
+    [Asynchronously receive a message. ]
+  ]
+  
+  [
+    [[link boost_asio.reference.experimental__basic_channel.async_send [*async_send]]]
+    [Asynchronously send a message. ]
+  ]
+  
+  [
+    [[link boost_asio.reference.experimental__basic_channel.basic_channel [*basic_channel]] [constructor]]
+    [Construct a basic_channel. 
+     [hr]
+     Construct and open a basic_channel. 
+     [hr]
+     Move-construct a basic_channel from another. ]
+  ]
+  
+  [
+    [[link boost_asio.reference.experimental__basic_channel.cancel [*cancel]]]
+    [Cancel all asynchronous operations waiting on the channel. ]
+  ]
+  
+  [
+    [[link boost_asio.reference.experimental__basic_channel.capacity [*capacity]]]
+    [Get the capacity of the channel's buffer. ]
+  ]
+  
+  [
+    [[link boost_asio.reference.experimental__basic_channel.close [*close]]]
+    [Close the channel. ]
+  ]
+  
+  [
+    [[link boost_asio.reference.experimental__basic_channel.get_executor [*get_executor]]]
+    [Get the executor associated with the object. ]
+  ]
+  
+  [
+    [[link boost_asio.reference.experimental__basic_channel.is_open [*is_open]]]
+    [Determine whether the channel is open. ]
+  ]
+  
+  [
+    [[link boost_asio.reference.experimental__basic_channel.operator_eq_ [*operator=]]]
+    [Move-assign a basic_channel from another. ]
+  ]
+  
+  [
+    [[link boost_asio.reference.experimental__basic_channel.ready [*ready]]]
+    [Determine whether a message can be received without blocking. ]
+  ]
+  
+  [
+    [[link boost_asio.reference.experimental__basic_channel.reset [*reset]]]
+    [Reset the channel to its initial state. ]
+  ]
+  
+  [
+    [[link boost_asio.reference.experimental__basic_channel.try_receive [*try_receive]]]
+    [Try to receive a message without blocking. ]
+  ]
+  
+  [
+    [[link boost_asio.reference.experimental__basic_channel.try_send [*try_send]]]
+    [Try to send a message without blocking. ]
+  ]
+  
+  [
+    [[link boost_asio.reference.experimental__basic_channel.try_send_n [*try_send_n]]]
+    [Try to send a number of messages without blocking. ]
+  ]
+  
+  [
+    [[link boost_asio.reference.experimental__basic_channel.try_send_n_via_dispatch [*try_send_n_via_dispatch]]]
+    [Try to send a number of messages without blocking, using dispatch semantics to call the receive operations' completion handlers. ]
+  ]
+  
+  [
+    [[link boost_asio.reference.experimental__basic_channel.try_send_via_dispatch [*try_send_via_dispatch]]]
+    [Try to send a message without blocking, using dispatch semantics to call the receive operation's completion handler. ]
+  ]
+  
+  [
+    [[link boost_asio.reference.experimental__basic_channel._basic_channel [*~basic_channel]] [destructor]]
+    [Destructor. ]
+  ]
+  
+]
+
+The [link boost_asio.reference.experimental__basic_channel `experimental::basic_channel`] class template is used for sending messages between different parts of the same application. A ['message] is defined as a collection of arguments to be passed to a completion handler, and the set of messages supported by a channel is specified by its `Traits` and `Signatures...` template parameters. Messages may be sent and received using asynchronous or non-blocking synchronous operations.
+
+Unless customising the traits, applications will typically use the `experimental::channel` alias template. For example: 
+
+  void send_loop(int i, steady_timer& timer,
+      channel<void(error_code, int)>& ch)
+  {
+    if (i < 10)
+    {
+      timer.expires_after(chrono::seconds(1));
+      timer.async_wait(
+          [i, &timer, &ch](error_code error)
+          {
+            if (!error)
+            {
+              ch.async_send(error_code(), i,
+                  [i, &timer, &ch](error_code error)
+                  {
+                    if (!error)
+                    {
+                      send_loop(i + 1, timer, ch);
+                    }
+                  });
+            }
+          });
+    }
+    else
+    {
+      ch.close();
+    }
+  }
+
+  void receive_loop(channel<void(error_code, int)>& ch)
+  {
+    ch.async_receive(
+        [&ch](error_code error, int i)
+        {
+          if (!error)
+          {
+            std::cout << "Received " << i << "\n";
+            receive_loop(ch);
+          }
+        });
+  } 
+
+
+
+
+
+[heading Thread Safety]
+  
+['Distinct] ['objects:] Safe.
+
+['Shared] ['objects:] Unsafe.
+
+The [link boost_asio.reference.experimental__basic_channel `experimental::basic_channel`] class template is not thread-safe, and would typically be used for passing messages between application code that runs on the same thread or in the same strand. Consider using [link boost_asio.reference.experimental__basic_concurrent_channel `experimental::basic_concurrent_channel`], and its alias template `experimental::concurrent_channel`, to pass messages between code running in different threads. 
 
 
 [heading Requirements]
@@ -101511,7 +101780,7 @@ Implementation defined
 Template type alias for common use of channel. 
 
 
-  typedef typename detail::concurrent_channel_type< ExecutorOrSignature >::template inner< Signatures... >::type concurrent_channel;
+  typedef basic_concurrent_channel< specified_executor_or_any_io_executor, channel_traits<>, signatures... > concurrent_channel;
 
 
 [heading Types]
@@ -101520,12 +101789,178 @@ Template type alias for common use of channel.
 
   [
 
-    [[link boost_asio.reference.experimental__detail__concurrent_channel_type__inner [*inner]]]
-    []
+    [[link boost_asio.reference.experimental__basic_concurrent_channel__rebind_executor [*rebind_executor]]]
+    [Rebinds the channel type to another executor. ]
+  
+  ]
+
+  [
+
+    [[link boost_asio.reference.experimental__basic_concurrent_channel.executor_type [*executor_type]]]
+    [The type of the executor associated with the channel. ]
+  
+  ]
+
+  [
+
+    [[link boost_asio.reference.experimental__basic_concurrent_channel.traits_type [*traits_type]]]
+    [The traits type associated with the channel. ]
   
   ]
 
 ]
+
+[heading Member Functions]
+[table
+  [[Name][Description]]
+
+  [
+    [[link boost_asio.reference.experimental__basic_concurrent_channel.async_receive [*async_receive]]]
+    [Asynchronously receive a message. ]
+  ]
+  
+  [
+    [[link boost_asio.reference.experimental__basic_concurrent_channel.async_send [*async_send]]]
+    [Asynchronously send a message. ]
+  ]
+  
+  [
+    [[link boost_asio.reference.experimental__basic_concurrent_channel.basic_concurrent_channel [*basic_concurrent_channel]] [constructor]]
+    [Construct a basic_concurrent_channel. 
+     [hr]
+     Construct and open a basic_concurrent_channel. 
+     [hr]
+     Move-construct a basic_concurrent_channel from another. ]
+  ]
+  
+  [
+    [[link boost_asio.reference.experimental__basic_concurrent_channel.cancel [*cancel]]]
+    [Cancel all asynchronous operations waiting on the channel. ]
+  ]
+  
+  [
+    [[link boost_asio.reference.experimental__basic_concurrent_channel.capacity [*capacity]]]
+    [Get the capacity of the channel's buffer. ]
+  ]
+  
+  [
+    [[link boost_asio.reference.experimental__basic_concurrent_channel.close [*close]]]
+    [Close the channel. ]
+  ]
+  
+  [
+    [[link boost_asio.reference.experimental__basic_concurrent_channel.get_executor [*get_executor]]]
+    [Get the executor associated with the object. ]
+  ]
+  
+  [
+    [[link boost_asio.reference.experimental__basic_concurrent_channel.is_open [*is_open]]]
+    [Determine whether the channel is open. ]
+  ]
+  
+  [
+    [[link boost_asio.reference.experimental__basic_concurrent_channel.operator_eq_ [*operator=]]]
+    [Move-assign a basic_concurrent_channel from another. ]
+  ]
+  
+  [
+    [[link boost_asio.reference.experimental__basic_concurrent_channel.ready [*ready]]]
+    [Determine whether a message can be received without blocking. ]
+  ]
+  
+  [
+    [[link boost_asio.reference.experimental__basic_concurrent_channel.reset [*reset]]]
+    [Reset the channel to its initial state. ]
+  ]
+  
+  [
+    [[link boost_asio.reference.experimental__basic_concurrent_channel.try_receive [*try_receive]]]
+    [Try to receive a message without blocking. ]
+  ]
+  
+  [
+    [[link boost_asio.reference.experimental__basic_concurrent_channel.try_send [*try_send]]]
+    [Try to send a message without blocking. ]
+  ]
+  
+  [
+    [[link boost_asio.reference.experimental__basic_concurrent_channel.try_send_n [*try_send_n]]]
+    [Try to send a number of messages without blocking. ]
+  ]
+  
+  [
+    [[link boost_asio.reference.experimental__basic_concurrent_channel.try_send_n_via_dispatch [*try_send_n_via_dispatch]]]
+    [Try to send a number of messages without blocking, using dispatch semantics to call the receive operations' completion handlers. ]
+  ]
+  
+  [
+    [[link boost_asio.reference.experimental__basic_concurrent_channel.try_send_via_dispatch [*try_send_via_dispatch]]]
+    [Try to send a message without blocking, using dispatch semantics to call the receive operation's completion handler. ]
+  ]
+  
+  [
+    [[link boost_asio.reference.experimental__basic_concurrent_channel._basic_concurrent_channel [*~basic_concurrent_channel]] [destructor]]
+    [Destructor. ]
+  ]
+  
+]
+
+The [link boost_asio.reference.experimental__basic_concurrent_channel `experimental::basic_concurrent_channel`] class template is used for sending messages between different parts of the same application. A ['message] is defined as a collection of arguments to be passed to a completion handler, and the set of messages supported by a channel is specified by its `Traits` and `Signatures...` template parameters. Messages may be sent and received using asynchronous or non-blocking synchronous operations.
+
+Unless customising the traits, applications will typically use the `experimental::concurrent_channel` alias template. For example: 
+
+  void send_loop(int i, steady_timer& timer,
+      concurrent_channel<void(error_code, int)>& ch)
+  {
+    if (i < 10)
+    {
+      timer.expires_after(chrono::seconds(1));
+      timer.async_wait(
+          [i, &timer, &ch](error_code error)
+          {
+            if (!error)
+            {
+              ch.async_send(error_code(), i,
+                  [i, &timer, &ch](error_code error)
+                  {
+                    if (!error)
+                    {
+                      send_loop(i + 1, timer, ch);
+                    }
+                  });
+            }
+          });
+    }
+    else
+    {
+      ch.close();
+    }
+  }
+
+  void receive_loop(concurent_channel<void(error_code, int)>& ch)
+  {
+    ch.async_receive(
+        [&ch](error_code error, int i)
+        {
+          if (!error)
+          {
+            std::cout << "Received " << i << "\n";
+            receive_loop(ch);
+          }
+        });
+  } 
+
+
+
+
+
+[heading Thread Safety]
+  
+['Distinct] ['objects:] Safe.
+
+['Shared] ['objects:] Safe.
+
+The [link boost_asio.reference.experimental__basic_concurrent_channel `experimental::basic_concurrent_channel`] class template is thread-safe, and would typically be used for passing messages between application code that run on different threads. Consider using [link boost_asio.reference.experimental__basic_channel `experimental::basic_channel`], and its alias template `experimental::channel`, to pass messages between code running in a single thread or on the same strand. 
 
 
 [heading Requirements]
@@ -135372,9 +135807,9 @@ Construct a buffer from a span of bytes.
 
 
   template<
-      template< typename, std::size_t > class ``[link boost_asio.reference.Span Span]``,
+      template< typename, std::size_t > class Span,
       typename T,
-      std::size_t ``[link boost_asio.reference.Extent Extent]``>
+      std::size_t Extent>
   ``[link boost_asio.reference.mutable_buffer.mutable_buffer.overload3 mutable_buffer]``(
       const Span< T, Extent > & span,
       constraint_t< !is_const< T >::value, defaulted_constraint >  = defaulted_constraint(),
@@ -135420,9 +135855,9 @@ Construct a buffer from a span of bytes.
 
 
   template<
-      template< typename, std::size_t > class ``[link boost_asio.reference.Span Span]``,
+      template< typename, std::size_t > class Span,
       typename T,
-      std::size_t ``[link boost_asio.reference.Extent Extent]``>
+      std::size_t Extent>
   mutable_buffer(
       const Span< T, Extent > & span,
       constraint_t< !is_const< T >::value, defaulted_constraint >  = defaulted_constraint(),
