@@ -6227,7 +6227,7 @@ The [link boost_asio.reference.async_result `async_result`] trait is a customisa
 
 * the operation's internal implementation.
 
-Specialisations of the trait must satisfy the async\_result\_requirements, and are reponsible for determining:
+Specialisations of the trait must satisfy the [link boost_asio.reference.asynchronous_operations.completion_tokens_and_handlers async_result requirements], and are reponsible for determining:
 
 
 * the concrete completion handler type to be called at the end of the asynchronous operation;
@@ -6246,7 +6246,7 @@ This template may be specialised for user-defined completion token types. The pr
 
 [heading Remarks]
       
-For backwards compatibility, the primary template implements member types and functions that are associated with legacy forms of the [link boost_asio.reference.async_result `async_result`] trait. These are annotated as "Legacy" in the documentation below. User specialisations of this trait do not need to implement these in order to satisfy the async\_result\_requirements.
+For backwards compatibility, the primary template implements member types and functions that are associated with legacy forms of the [link boost_asio.reference.async_result `async_result`] trait. These are annotated as "Legacy" in the documentation below. User specialisations of this trait do not need to implement these in order to satisfy the [link boost_asio.reference.asynchronous_operations.completion_tokens_and_handlers async_result requirements].
 
 In general, implementers of asynchronous operations should use the async\_initiate function rather than using the [link boost_asio.reference.async_result `async_result`] trait directly. 
 
@@ -10405,7 +10405,7 @@ The [link boost_asio.reference.async_result `async_result`] trait is a customisa
 
 * the operation's internal implementation.
 
-Specialisations of the trait must satisfy the async\_result\_requirements, and are reponsible for determining:
+Specialisations of the trait must satisfy the [link boost_asio.reference.asynchronous_operations.completion_tokens_and_handlers async_result requirements], and are reponsible for determining:
 
 
 * the concrete completion handler type to be called at the end of the asynchronous operation;
@@ -10424,7 +10424,7 @@ This template may be specialised for user-defined completion token types. The pr
 
 [heading Remarks]
       
-For backwards compatibility, the primary template implements member types and functions that are associated with legacy forms of the [link boost_asio.reference.async_result `async_result`] trait. These are annotated as "Legacy" in the documentation below. User specialisations of this trait do not need to implement these in order to satisfy the async\_result\_requirements.
+For backwards compatibility, the primary template implements member types and functions that are associated with legacy forms of the [link boost_asio.reference.async_result `async_result`] trait. These are annotated as "Legacy" in the documentation below. User specialisations of this trait do not need to implement these in order to satisfy the [link boost_asio.reference.asynchronous_operations.completion_tokens_and_handlers async_result requirements].
 
 In general, implementers of asynchronous operations should use the async\_initiate function rather than using the [link boost_asio.reference.async_result `async_result`] trait directly. 
 
@@ -19379,7 +19379,7 @@ Changing the expiry time of a timer while there are pending asynchronous waits c
 
 ['Header: ][^boost/asio/basic_deadline_timer.hpp]
 
-['Convenience header: ][^boost/asio.hpp]
+['Convenience header: ]None
 
 
 [section:async_wait basic_deadline_timer::async_wait]
@@ -19971,7 +19971,7 @@ The duration type.
 
 ['Header: ][^boost/asio/basic_deadline_timer.hpp]
 
-['Convenience header: ][^boost/asio.hpp]
+['Convenience header: ]None
 
 
 [endsect]
@@ -19992,7 +19992,7 @@ The type of the executor associated with the object.
 
 ['Header: ][^boost/asio/basic_deadline_timer.hpp]
 
-['Convenience header: ][^boost/asio.hpp]
+['Convenience header: ]None
 
 
 [endsect]
@@ -20347,7 +20347,7 @@ The time type.
 
 ['Header: ][^boost/asio/basic_deadline_timer.hpp]
 
-['Convenience header: ][^boost/asio.hpp]
+['Convenience header: ]None
 
 
 [endsect]
@@ -20368,7 +20368,7 @@ The time traits type.
 
 ['Header: ][^boost/asio/basic_deadline_timer.hpp]
 
-['Convenience header: ][^boost/asio.hpp]
+['Convenience header: ]None
 
 
 [endsect]
@@ -20495,7 +20495,7 @@ Rebinds the timer type to another executor.
 
 ['Header: ][^boost/asio/basic_deadline_timer.hpp]
 
-['Convenience header: ][^boost/asio.hpp]
+['Convenience header: ]None
 
 
 [section:other basic_deadline_timer::rebind_executor::other]
@@ -20713,7 +20713,7 @@ Changing the expiry time of a timer while there are pending asynchronous waits c
 
 ['Header: ][^boost/asio/basic_deadline_timer.hpp]
 
-['Convenience header: ][^boost/asio.hpp]
+['Convenience header: ]None
 
 
 [endsect]
@@ -43781,6 +43781,11 @@ This asynchronous operation supports cancellation for the following [link boost_
 
 
 * `cancellation_type::total` 
+
+
+[heading Remarks]
+      
+Unlike the POSIX function `signal`, `async_wait` executes its completion handler as specified in the [link boost_asio.reference.asynchronous_operations asynchronous operation requirements]. This means it places no async-signal safety restrictions on what work can be performed in a completion handler. 
 
 
 
@@ -72810,7 +72815,7 @@ The `_buf` literal suffix, defined in namespace `boost::asio::buffer_literals`, 
 
 
 
-Note that the memory associated with a buffer literal is valid for the lifetime of the program. This means that the buffer can be safely used with asynchronous operations. 
+Note that the memory associated with a buffer literal is valid for the lifetime of the program. This means that the buffer can be safely used with asynchronous operations.
 
 [heading Requirements]
 
@@ -82086,7 +82091,7 @@ Retrieve an integral configuration value.
       typename T>
   constraint_t< is_integral< T >::value, T > get(
       const char * section,
-      const char * key,
+      const char * key_name,
       T default_value) const;
 
 
@@ -82560,7 +82565,7 @@ Retrieve a configuration value.
 
   virtual const char * get_value(
       const char * section,
-      const char * key,
+      const char * key_name,
       char * value,
       std::size_t value_len) const;
 
@@ -84746,7 +84751,7 @@ Changing the expiry time of a timer while there are pending asynchronous waits c
 
 ['Header: ][^boost/asio/deadline_timer.hpp]
 
-['Convenience header: ][^boost/asio.hpp]
+['Convenience header: ]None
 
 
 [endsect]
@@ -95369,6 +95374,27 @@ A context for function object execution.
 
   [
 
+    [[link boost_asio.reference.execution_context__allocator [*allocator]]]
+    []
+  
+  ]
+
+  [
+
+    [[link boost_asio.reference.execution_context__allocator_lt__void__gt_ [*allocator< void >]]]
+    []
+  
+  ]
+
+  [
+
+    [[link boost_asio.reference.execution_context__allocator_impl_base [*allocator_impl_base]]]
+    []
+  
+  ]
+
+  [
+
     [[link boost_asio.reference.execution_context__id [*id]]]
     [Class used to uniquely identify a service. ]
   
@@ -95592,12 +95618,27 @@ Constructor.
   ``[link boost_asio.reference.execution_context.execution_context.overload1 execution_context]``();
   ``  [''''&raquo;''' [link boost_asio.reference.execution_context.execution_context.overload1 more...]]``
 
-  explicit ``[link boost_asio.reference.execution_context.execution_context.overload2 execution_context]``(
-      const service_maker & initial_services);
+  template<
+      typename Allocator>
+  ``[link boost_asio.reference.execution_context.execution_context.overload2 execution_context]``(
+      allocator_arg_t ,
+      const Allocator & a);
   ``  [''''&raquo;''' [link boost_asio.reference.execution_context.execution_context.overload2 more...]]``
 
+  explicit ``[link boost_asio.reference.execution_context.execution_context.overload3 execution_context]``(
+      const service_maker & initial_services);
+  ``  [''''&raquo;''' [link boost_asio.reference.execution_context.execution_context.overload3 more...]]``
 
-[section:overload1 execution_context::execution_context (1 of 2 overloads)]
+  template<
+      typename Allocator>
+  ``[link boost_asio.reference.execution_context.execution_context.overload4 execution_context]``(
+      allocator_arg_t ,
+      const Allocator & a,
+      const service_maker & initial_services);
+  ``  [''''&raquo;''' [link boost_asio.reference.execution_context.execution_context.overload4 more...]]``
+
+
+[section:overload1 execution_context::execution_context (1 of 4 overloads)]
 
 
 Constructor. 
@@ -95611,7 +95652,37 @@ Constructor.
 
 
 
-[section:overload2 execution_context::execution_context (2 of 2 overloads)]
+[section:overload2 execution_context::execution_context (2 of 4 overloads)]
+
+
+Constructor. 
+
+
+  template<
+      typename Allocator>
+  execution_context(
+      allocator_arg_t ,
+      const Allocator & a);
+
+
+
+[heading Parameters]
+    
+
+[variablelist
+  
+[[a][An allocator that will be used for allocating objects that are associated with the context, such as services and internal state for I/O objects. ]]
+
+]
+
+
+
+
+[endsect]
+
+
+
+[section:overload3 execution_context::execution_context (3 of 4 overloads)]
 
 
 Constructor. 
@@ -95629,6 +95700,41 @@ Construct with a service maker, to create an initial set of services that will b
 
 [variablelist
   
+[[initial_services][Used to create the initial services. The `make` function will be called once at the end of [link boost_asio.reference.execution_context `execution_context`] construction. ]]
+
+]
+
+
+
+
+[endsect]
+
+
+
+[section:overload4 execution_context::execution_context (4 of 4 overloads)]
+
+
+Constructor. 
+
+
+  template<
+      typename Allocator>
+  execution_context(
+      allocator_arg_t ,
+      const Allocator & a,
+      const service_maker & initial_services);
+
+
+Construct with a service maker, to create an initial set of services that will be installed into the execution context at construction time.
+
+
+[heading Parameters]
+    
+
+[variablelist
+  
+[[a][An allocator that will be used for allocating objects that are associated with the context, such as services and internal state for I/O objects.]]
+
 [[initial_services][Used to create the initial services. The `make` function will be called once at the end of [link boost_asio.reference.execution_context `execution_context`] construction. ]]
 
 ]
@@ -95975,6 +96081,867 @@ Destructor.
 
 
   ~execution_context();
+
+
+
+[endsect]
+
+
+
+[endsect]
+
+[section:execution_context__allocator execution_context::allocator]
+
+[indexterm1 boost_asio.indexterm.execution_context__allocator..execution_context::allocator]
+
+
+
+  template<
+      typename T>
+  class allocator
+
+
+[heading Types]
+[table
+  [[Name][Description]]
+
+  [
+
+    [[link boost_asio.reference.execution_context__allocator__rebind [*rebind]]]
+    [Rebinds an allocator to another value type. ]
+  
+  ]
+
+  [
+
+    [[link boost_asio.reference.execution_context__allocator.value_type [*value_type]]]
+    [The type of objects that may be allocated by the allocator. ]
+  
+  ]
+
+]
+
+[heading Member Functions]
+[table
+  [[Name][Description]]
+
+  [
+    [[link boost_asio.reference.execution_context__allocator.allocate [*allocate]]]
+    [Allocate space for n objects of the allocator's value type. ]
+  ]
+  
+  [
+    [[link boost_asio.reference.execution_context__allocator.allocator [*allocator]] [constructor]]
+    [Construct an allocator that is associated with an execution context. 
+     [hr]
+     Construct from another allocator for a different value type. ]
+  ]
+  
+  [
+    [[link boost_asio.reference.execution_context__allocator.deallocate [*deallocate]]]
+    [Deallocate space for n objects of the allocator's value type. ]
+  ]
+  
+  [
+    [[link boost_asio.reference.execution_context__allocator.operator_not__eq_ [*operator!=]]]
+    [Inequality operator. ]
+  ]
+  
+  [
+    [[link boost_asio.reference.execution_context__allocator.operator_eq__eq_ [*operator==]]]
+    [Equality operator. ]
+  ]
+  
+]
+
+[heading Requirements]
+
+['Header: ][^boost/asio/execution_context.hpp]
+
+['Convenience header: ][^boost/asio/execution.hpp]
+
+
+[section:allocate execution_context::allocator::allocate]
+
+[indexterm2 boost_asio.indexterm.execution_context__allocator.allocate..allocate..execution_context::allocator] 
+Allocate space for `n` objects of the allocator's value type. 
+
+
+  T * allocate(
+      std::size_t n) const;
+
+
+
+[endsect]
+
+
+[section:allocator execution_context::allocator::allocator]
+
+[indexterm2 boost_asio.indexterm.execution_context__allocator.allocator..allocator..execution_context::allocator] 
+Construct an allocator that is associated with an execution context. 
+
+
+  explicit constexpr ``[link boost_asio.reference.execution_context__allocator.allocator.overload1 allocator]``(
+      execution_context & e);
+  ``  [''''&raquo;''' [link boost_asio.reference.execution_context__allocator.allocator.overload1 more...]]``
+
+
+Construct from another `allocator` for a different value type. 
+
+
+  template<
+      typename U>
+  constexpr ``[link boost_asio.reference.execution_context__allocator.allocator.overload2 allocator]``(
+      const allocator< U > & a);
+  ``  [''''&raquo;''' [link boost_asio.reference.execution_context__allocator.allocator.overload2 more...]]``
+
+
+[section:overload1 execution_context::allocator::allocator (1 of 2 overloads)]
+
+
+Construct an allocator that is associated with an execution context. 
+
+
+  constexpr allocator(
+      execution_context & e);
+
+
+
+[endsect]
+
+
+
+[section:overload2 execution_context::allocator::allocator (2 of 2 overloads)]
+
+
+Construct from another `allocator` for a different value type. 
+
+
+  template<
+      typename U>
+  constexpr allocator(
+      const allocator< U > & a);
+
+
+
+[endsect]
+
+
+[endsect]
+
+
+[section:deallocate execution_context::allocator::deallocate]
+
+[indexterm2 boost_asio.indexterm.execution_context__allocator.deallocate..deallocate..execution_context::allocator] 
+Deallocate space for `n` objects of the allocator's value type. 
+
+
+  void deallocate(
+      T * p,
+      std::size_t n) const;
+
+
+
+[endsect]
+
+
+
+[section:operator_not__eq_ execution_context::allocator::operator!=]
+
+[indexterm2 boost_asio.indexterm.execution_context__allocator.operator_not__eq_..operator!=..execution_context::allocator] 
+Inequality operator. 
+
+
+  constexpr bool operator!=(
+      const allocator & other) const;
+
+
+
+[endsect]
+
+
+
+[section:operator_eq__eq_ execution_context::allocator::operator==]
+
+[indexterm2 boost_asio.indexterm.execution_context__allocator.operator_eq__eq_..operator==..execution_context::allocator] 
+Equality operator. 
+
+
+  constexpr bool operator==(
+      const allocator & other) const;
+
+
+
+[endsect]
+
+
+
+[section:value_type execution_context::allocator::value_type]
+
+[indexterm2 boost_asio.indexterm.execution_context__allocator.value_type..value_type..execution_context::allocator] 
+The type of objects that may be allocated by the allocator. 
+
+
+  typedef T value_type;
+
+
+
+[heading Requirements]
+
+['Header: ][^boost/asio/execution_context.hpp]
+
+['Convenience header: ][^boost/asio/execution.hpp]
+
+
+[endsect]
+
+
+
+[endsect]
+
+[section:execution_context__allocator__rebind execution_context::allocator::rebind]
+
+[indexterm1 boost_asio.indexterm.execution_context__allocator__rebind..execution_context::allocator::rebind]
+
+
+Rebinds an allocator to another value type. 
+
+
+  template<
+      typename U>
+  struct rebind
+
+
+[heading Types]
+[table
+  [[Name][Description]]
+
+  [
+
+    [[link boost_asio.reference.execution_context__allocator__rebind.other [*other]]]
+    [Specifies the type of the rebound allocator. ]
+  
+  ]
+
+]
+
+[heading Requirements]
+
+['Header: ][^boost/asio/execution_context.hpp]
+
+['Convenience header: ][^boost/asio/execution.hpp]
+
+
+[section:other execution_context::allocator::rebind::other]
+
+[indexterm2 boost_asio.indexterm.execution_context__allocator__rebind.other..other..execution_context::allocator::rebind] 
+Specifies the type of the rebound allocator. 
+
+
+  typedef allocator< U > other;
+
+
+[heading Types]
+[table
+  [[Name][Description]]
+
+  [
+
+    [[link boost_asio.reference.execution_context__allocator__rebind [*rebind]]]
+    [Rebinds an allocator to another value type. ]
+  
+  ]
+
+  [
+
+    [[link boost_asio.reference.execution_context__allocator.value_type [*value_type]]]
+    [The type of objects that may be allocated by the allocator. ]
+  
+  ]
+
+]
+
+[heading Member Functions]
+[table
+  [[Name][Description]]
+
+  [
+    [[link boost_asio.reference.execution_context__allocator.allocate [*allocate]]]
+    [Allocate space for n objects of the allocator's value type. ]
+  ]
+  
+  [
+    [[link boost_asio.reference.execution_context__allocator.allocator [*allocator]] [constructor]]
+    [Construct an allocator that is associated with an execution context. 
+     [hr]
+     Construct from another allocator for a different value type. ]
+  ]
+  
+  [
+    [[link boost_asio.reference.execution_context__allocator.deallocate [*deallocate]]]
+    [Deallocate space for n objects of the allocator's value type. ]
+  ]
+  
+  [
+    [[link boost_asio.reference.execution_context__allocator.operator_not__eq_ [*operator!=]]]
+    [Inequality operator. ]
+  ]
+  
+  [
+    [[link boost_asio.reference.execution_context__allocator.operator_eq__eq_ [*operator==]]]
+    [Equality operator. ]
+  ]
+  
+]
+
+
+[heading Requirements]
+
+['Header: ][^boost/asio/execution_context.hpp]
+
+['Convenience header: ][^boost/asio/execution.hpp]
+
+
+[endsect]
+
+
+
+[endsect]
+
+[section:execution_context__allocator_lt__void__gt_ execution_context::allocator< void >]
+
+[indexterm1 boost_asio.indexterm.execution_context__allocator_lt__void__gt_..execution_context::allocator< void >]
+
+
+
+  template<>
+  class allocator< void >
+
+
+[heading Types]
+[table
+  [[Name][Description]]
+
+  [
+
+    [[link boost_asio.reference.execution_context__allocator_lt__void__gt___rebind [*allocator< void >::rebind]]]
+    [Rebinds an allocator to another value type. ]
+  
+  ]
+
+  [
+
+    [[link boost_asio.reference.execution_context__allocator_lt__void__gt_.value_type [*value_type]]]
+    [void as no objects can be allocated through a proto-allocator. ]
+  
+  ]
+
+]
+
+[heading Member Functions]
+[table
+  [[Name][Description]]
+
+  [
+    [[link boost_asio.reference.execution_context__allocator_lt__void__gt_.allocator [*allocator]]]
+    [Construct an allocator that is associated with an execution context. 
+     [hr]
+     Construct from another allocator for a different value type. ]
+  ]
+  
+  [
+    [[link boost_asio.reference.execution_context__allocator_lt__void__gt_.operator_not__eq_ [*operator!=]]]
+    [Inequality operator. ]
+  ]
+  
+  [
+    [[link boost_asio.reference.execution_context__allocator_lt__void__gt_.operator_eq__eq_ [*operator==]]]
+    [Equality operator. ]
+  ]
+  
+]
+
+[heading Requirements]
+
+['Header: ][^boost/asio/execution_context.hpp]
+
+['Convenience header: ][^boost/asio/execution.hpp]
+
+[section:allocator execution_context::allocator< void >::allocator]
+
+[indexterm2 boost_asio.indexterm.execution_context__allocator_lt__void__gt_.allocator..allocator..execution_context::allocator< void >] 
+Construct an allocator that is associated with an execution context. 
+
+
+  explicit constexpr ``[link boost_asio.reference.execution_context__allocator_lt__void__gt_.allocator.overload1 allocator]``(
+      execution_context & e);
+  ``  [''''&raquo;''' [link boost_asio.reference.execution_context__allocator_lt__void__gt_.allocator.overload1 more...]]``
+
+
+Construct from another `allocator` for a different value type. 
+
+
+  template<
+      typename U>
+  constexpr ``[link boost_asio.reference.execution_context__allocator_lt__void__gt_.allocator.overload2 allocator]``(
+      const allocator< U > & a);
+  ``  [''''&raquo;''' [link boost_asio.reference.execution_context__allocator_lt__void__gt_.allocator.overload2 more...]]``
+
+
+[section:overload1 execution_context::allocator< void >::allocator (1 of 2 overloads)]
+
+
+Construct an allocator that is associated with an execution context. 
+
+
+  constexpr allocator(
+      execution_context & e);
+
+
+
+[endsect]
+
+
+
+[section:overload2 execution_context::allocator< void >::allocator (2 of 2 overloads)]
+
+
+Construct from another `allocator` for a different value type. 
+
+
+  template<
+      typename U>
+  constexpr allocator(
+      const allocator< U > & a);
+
+
+
+[endsect]
+
+
+[endsect]
+
+
+[section:operator_not__eq_ execution_context::allocator< void >::operator!=]
+
+[indexterm2 boost_asio.indexterm.execution_context__allocator_lt__void__gt_.operator_not__eq_..operator!=..execution_context::allocator< void >] 
+Inequality operator. 
+
+
+  constexpr bool operator!=(
+      const allocator & other) const;
+
+
+
+[endsect]
+
+
+
+[section:operator_eq__eq_ execution_context::allocator< void >::operator==]
+
+[indexterm2 boost_asio.indexterm.execution_context__allocator_lt__void__gt_.operator_eq__eq_..operator==..execution_context::allocator< void >] 
+Equality operator. 
+
+
+  constexpr bool operator==(
+      const allocator & other) const;
+
+
+
+[endsect]
+
+
+
+[section:value_type execution_context::allocator< void >::value_type]
+
+[indexterm2 boost_asio.indexterm.execution_context__allocator_lt__void__gt_.value_type..value_type..execution_context::allocator< void >] 
+`void` as no objects can be allocated through a proto-allocator. 
+
+
+  typedef void value_type;
+
+
+
+[heading Requirements]
+
+['Header: ][^boost/asio/execution_context.hpp]
+
+['Convenience header: ][^boost/asio/execution.hpp]
+
+
+[endsect]
+
+
+
+[endsect]
+
+[section:execution_context__allocator_lt__void__gt___rebind execution_context::allocator< void >::rebind]
+
+[indexterm1 boost_asio.indexterm.execution_context__allocator_lt__void__gt___rebind..execution_context::allocator< void >::rebind]
+
+
+Rebinds an allocator to another value type. 
+
+
+  template<>
+  struct allocator< void >::rebind
+
+
+[heading Types]
+[table
+  [[Name][Description]]
+
+  [
+
+    [[link boost_asio.reference.execution_context__allocator_lt__void__gt___rebind.other [*other]]]
+    [Specifies the type of the rebound allocator. ]
+  
+  ]
+
+]
+
+[heading Requirements]
+
+['Header: ][^boost/asio/execution_context.hpp]
+
+['Convenience header: ][^boost/asio/execution.hpp]
+
+
+[section:other execution_context::allocator< void >::rebind::other]
+
+[indexterm2 boost_asio.indexterm.execution_context__allocator_lt__void__gt___rebind.other..other..execution_context::allocator< void >::rebind] 
+Specifies the type of the rebound allocator. 
+
+
+  typedef allocator< U > other;
+
+
+[heading Types]
+[table
+  [[Name][Description]]
+
+  [
+
+    [[link boost_asio.reference.execution_context__allocator__rebind [*rebind]]]
+    [Rebinds an allocator to another value type. ]
+  
+  ]
+
+  [
+
+    [[link boost_asio.reference.execution_context__allocator.value_type [*value_type]]]
+    [The type of objects that may be allocated by the allocator. ]
+  
+  ]
+
+]
+
+[heading Member Functions]
+[table
+  [[Name][Description]]
+
+  [
+    [[link boost_asio.reference.execution_context__allocator.allocate [*allocate]]]
+    [Allocate space for n objects of the allocator's value type. ]
+  ]
+  
+  [
+    [[link boost_asio.reference.execution_context__allocator.allocator [*allocator]] [constructor]]
+    [Construct an allocator that is associated with an execution context. 
+     [hr]
+     Construct from another allocator for a different value type. ]
+  ]
+  
+  [
+    [[link boost_asio.reference.execution_context__allocator.deallocate [*deallocate]]]
+    [Deallocate space for n objects of the allocator's value type. ]
+  ]
+  
+  [
+    [[link boost_asio.reference.execution_context__allocator.operator_not__eq_ [*operator!=]]]
+    [Inequality operator. ]
+  ]
+  
+  [
+    [[link boost_asio.reference.execution_context__allocator.operator_eq__eq_ [*operator==]]]
+    [Equality operator. ]
+  ]
+  
+]
+
+
+[heading Requirements]
+
+['Header: ][^boost/asio/execution_context.hpp]
+
+['Convenience header: ][^boost/asio/execution.hpp]
+
+
+[endsect]
+
+
+
+[endsect]
+
+[section:execution_context__allocator_impl execution_context::allocator_impl]
+
+[indexterm1 boost_asio.indexterm.execution_context__allocator_impl..execution_context::allocator_impl]
+
+
+
+  template<
+      typename Allocator>
+  class allocator_impl :
+    public execution_context::allocator_impl_base
+
+
+[heading Member Functions]
+[table
+  [[Name][Description]]
+
+  [
+    [[link boost_asio.reference.execution_context__allocator_impl.allocate [*allocate]]]
+    []
+  ]
+  
+  [
+    [[link boost_asio.reference.execution_context__allocator_impl.allocator_impl [*allocator_impl]] [constructor]]
+    []
+  ]
+  
+  [
+    [[link boost_asio.reference.execution_context__allocator_impl.deallocate [*deallocate]]]
+    []
+  ]
+  
+  [
+    [[link boost_asio.reference.execution_context__allocator_impl.destroy [*destroy]]]
+    []
+  ]
+  
+]
+
+[heading Requirements]
+
+['Header: ][^boost/asio/execution_context.hpp]
+
+['Convenience header: ][^boost/asio/execution.hpp]
+
+
+[section:allocate execution_context::allocator_impl::allocate]
+
+[indexterm2 boost_asio.indexterm.execution_context__allocator_impl.allocate..allocate..execution_context::allocator_impl] 
+
+  virtual void * allocate(
+      std::size_t size,
+      std::size_t align);
+
+
+
+[endsect]
+
+
+
+[section:allocator_impl execution_context::allocator_impl::allocator_impl]
+
+[indexterm2 boost_asio.indexterm.execution_context__allocator_impl.allocator_impl..allocator_impl..execution_context::allocator_impl] 
+
+  allocator_impl(
+      const Allocator & alloc);
+
+
+
+[endsect]
+
+
+
+[section:deallocate execution_context::allocator_impl::deallocate]
+
+[indexterm2 boost_asio.indexterm.execution_context__allocator_impl.deallocate..deallocate..execution_context::allocator_impl] 
+
+  virtual void deallocate(
+      void * ptr,
+      std::size_t size,
+      std::size_t align);
+
+
+
+[endsect]
+
+
+
+[section:destroy execution_context::allocator_impl::destroy]
+
+[indexterm2 boost_asio.indexterm.execution_context__allocator_impl.destroy..destroy..execution_context::allocator_impl] 
+
+  virtual void destroy();
+
+
+
+[endsect]
+
+
+
+[endsect]
+
+[section:execution_context__allocator_impl_base execution_context::allocator_impl_base]
+
+[indexterm1 boost_asio.indexterm.execution_context__allocator_impl_base..execution_context::allocator_impl_base]
+
+
+
+  class allocator_impl_base
+
+
+[heading Member Functions]
+[table
+  [[Name][Description]]
+
+  [
+    [[link boost_asio.reference.execution_context__allocator_impl_base.allocate [*allocate]]]
+    []
+  ]
+  
+  [
+    [[link boost_asio.reference.execution_context__allocator_impl_base.deallocate [*deallocate]]]
+    []
+  ]
+  
+  [
+    [[link boost_asio.reference.execution_context__allocator_impl_base.destroy [*destroy]]]
+    []
+  ]
+  
+]
+
+[heading Protected Member Functions]
+[table
+  [[Name][Description]]
+
+  [
+    [[link boost_asio.reference.execution_context__allocator_impl_base._allocator_impl_base [*~allocator_impl_base]] [destructor]]
+    []
+  ]
+  
+]
+
+[heading Requirements]
+
+['Header: ][^boost/asio/execution_context.hpp]
+
+['Convenience header: ][^boost/asio/execution.hpp]
+
+
+[section:allocate execution_context::allocator_impl_base::allocate]
+
+[indexterm2 boost_asio.indexterm.execution_context__allocator_impl_base.allocate..allocate..execution_context::allocator_impl_base] 
+
+  void * allocate(
+      std::size_t size,
+      std::size_t align);
+
+
+
+[endsect]
+
+
+
+[section:deallocate execution_context::allocator_impl_base::deallocate]
+
+[indexterm2 boost_asio.indexterm.execution_context__allocator_impl_base.deallocate..deallocate..execution_context::allocator_impl_base] 
+
+  void deallocate(
+      void * ptr,
+      std::size_t size,
+      std::size_t align);
+
+
+
+[endsect]
+
+
+
+[section:destroy execution_context::allocator_impl_base::destroy]
+
+[indexterm2 boost_asio.indexterm.execution_context__allocator_impl_base.destroy..destroy..execution_context::allocator_impl_base] 
+
+  void destroy();
+
+
+
+[endsect]
+
+
+
+[section:_allocator_impl_base execution_context::allocator_impl_base::~allocator_impl_base]
+
+[indexterm2 boost_asio.indexterm.execution_context__allocator_impl_base._allocator_impl_base..~allocator_impl_base..execution_context::allocator_impl_base] 
+
+  virtual ~allocator_impl_base();
+
+
+
+[endsect]
+
+
+
+[endsect]
+
+[section:execution_context__auto_allocator_ptr execution_context::auto_allocator_ptr]
+
+[indexterm1 boost_asio.indexterm.execution_context__auto_allocator_ptr..execution_context::auto_allocator_ptr]
+
+
+
+  struct auto_allocator_ptr
+
+
+[heading Member Functions]
+[table
+  [[Name][Description]]
+
+  [
+    [[link boost_asio.reference.execution_context__auto_allocator_ptr._auto_allocator_ptr [*~auto_allocator_ptr]] [destructor]]
+    []
+  ]
+  
+]
+
+[heading Data Members]
+[table
+  [[Name][Description]]
+
+  [
+    [[link boost_asio.reference.execution_context__auto_allocator_ptr.ptr_ [*ptr_]]]
+    []
+  ]
+
+]
+
+[heading Requirements]
+
+['Header: ][^boost/asio/execution_context.hpp]
+
+['Convenience header: ][^boost/asio/execution.hpp]
+
+
+[section:ptr_ execution_context::auto_allocator_ptr::ptr_]
+
+[indexterm2 boost_asio.indexterm.execution_context__auto_allocator_ptr.ptr_..ptr_..execution_context::auto_allocator_ptr] 
+
+  allocator_impl_base * ptr_;
+
+
+
+[endsect]
+
+
+
+[section:_auto_allocator_ptr execution_context::auto_allocator_ptr::~auto_allocator_ptr]
+
+[indexterm2 boost_asio.indexterm.execution_context__auto_allocator_ptr._auto_allocator_ptr..~auto_allocator_ptr..execution_context::auto_allocator_ptr] 
+
+  ~auto_allocator_ptr();
 
 
 
@@ -111951,16 +112918,39 @@ Constructor.
   ``[link boost_asio.reference.io_context.io_context.overload1 io_context]``();
   ``  [''''&raquo;''' [link boost_asio.reference.io_context.io_context.overload1 more...]]``
 
-  explicit ``[link boost_asio.reference.io_context.io_context.overload2 io_context]``(
-      int concurrency_hint);
+  template<
+      typename Allocator>
+  ``[link boost_asio.reference.io_context.io_context.overload2 io_context]``(
+      allocator_arg_t ,
+      const Allocator & a);
   ``  [''''&raquo;''' [link boost_asio.reference.io_context.io_context.overload2 more...]]``
 
   explicit ``[link boost_asio.reference.io_context.io_context.overload3 io_context]``(
-      const execution_context::service_maker & initial_services);
+      int concurrency_hint);
   ``  [''''&raquo;''' [link boost_asio.reference.io_context.io_context.overload3 more...]]``
 
+  template<
+      typename Allocator>
+  ``[link boost_asio.reference.io_context.io_context.overload4 io_context]``(
+      allocator_arg_t ,
+      const Allocator & a,
+      int concurrency_hint);
+  ``  [''''&raquo;''' [link boost_asio.reference.io_context.io_context.overload4 more...]]``
 
-[section:overload1 io_context::io_context (1 of 3 overloads)]
+  explicit ``[link boost_asio.reference.io_context.io_context.overload5 io_context]``(
+      const execution_context::service_maker & initial_services);
+  ``  [''''&raquo;''' [link boost_asio.reference.io_context.io_context.overload5 more...]]``
+
+  template<
+      typename Allocator>
+  ``[link boost_asio.reference.io_context.io_context.overload6 io_context]``(
+      allocator_arg_t ,
+      const Allocator & a,
+      const service_maker & initial_services);
+  ``  [''''&raquo;''' [link boost_asio.reference.io_context.io_context.overload6 more...]]``
+
+
+[section:overload1 io_context::io_context (1 of 6 overloads)]
 
 
 Constructor. 
@@ -111974,7 +112964,37 @@ Constructor.
 
 
 
-[section:overload2 io_context::io_context (2 of 3 overloads)]
+[section:overload2 io_context::io_context (2 of 6 overloads)]
+
+
+Constructor. 
+
+
+  template<
+      typename Allocator>
+  io_context(
+      allocator_arg_t ,
+      const Allocator & a);
+
+
+
+[heading Parameters]
+    
+
+[variablelist
+  
+[[a][An allocator that will be used for allocating objects that are associated with the context, such as services and internal state for I/O objects. ]]
+
+]
+
+
+
+
+[endsect]
+
+
+
+[section:overload3 io_context::io_context (3 of 6 overloads)]
 
 
 Constructor. 
@@ -112003,7 +113023,42 @@ Construct with a hint about the required level of concurrency.
 
 
 
-[section:overload3 io_context::io_context (3 of 3 overloads)]
+[section:overload4 io_context::io_context (4 of 6 overloads)]
+
+
+Constructor. 
+
+
+  template<
+      typename Allocator>
+  io_context(
+      allocator_arg_t ,
+      const Allocator & a,
+      int concurrency_hint);
+
+
+Construct with a hint about the required level of concurrency.
+
+
+[heading Parameters]
+    
+
+[variablelist
+  
+[[a][An allocator that will be used for allocating objects that are associated with the context, such as services and internal state for I/O objects.]]
+
+[[concurrency_hint][A suggestion to the implementation on how many threads it should allow to run simultaneously. ]]
+
+]
+
+
+
+
+[endsect]
+
+
+
+[section:overload5 io_context::io_context (5 of 6 overloads)]
 
 
 Constructor. 
@@ -112021,6 +113076,41 @@ Construct with a service maker, to create an initial set of services that will b
 
 [variablelist
   
+[[initial_services][Used to create the initial services. The `make` function will be called once at the end of [link boost_asio.reference.execution_context `execution_context`] construction. ]]
+
+]
+
+
+
+
+[endsect]
+
+
+
+[section:overload6 io_context::io_context (6 of 6 overloads)]
+
+
+Constructor. 
+
+
+  template<
+      typename Allocator>
+  io_context(
+      allocator_arg_t ,
+      const Allocator & a,
+      const service_maker & initial_services);
+
+
+Construct with a service maker, to create an initial set of services that will be installed into the execution context at construction time.
+
+
+[heading Parameters]
+    
+
+[variablelist
+  
+[[a][An allocator that will be used for allocating objects that are associated with the context, such as services and internal state for I/O objects.]]
+
 [[initial_services][Used to create the initial services. The `make` function will be called once at the end of [link boost_asio.reference.execution_context `execution_context`] construction. ]]
 
 ]
@@ -161646,21 +162736,45 @@ Constructs a pool with an automatically determined number of threads.
   ``[link boost_asio.reference.thread_pool.thread_pool.overload1 thread_pool]``();
   ``  [''''&raquo;''' [link boost_asio.reference.thread_pool.thread_pool.overload1 more...]]``
 
+  template<
+      typename Allocator>
+  ``[link boost_asio.reference.thread_pool.thread_pool.overload2 thread_pool]``(
+      allocator_arg_t ,
+      const Allocator & a);
+  ``  [''''&raquo;''' [link boost_asio.reference.thread_pool.thread_pool.overload2 more...]]``
+
 
 Constructs a pool with a specified number of threads. 
 
 
-  ``[link boost_asio.reference.thread_pool.thread_pool.overload2 thread_pool]``(
+  explicit ``[link boost_asio.reference.thread_pool.thread_pool.overload3 thread_pool]``(
       std::size_t num_threads);
-  ``  [''''&raquo;''' [link boost_asio.reference.thread_pool.thread_pool.overload2 more...]]``
-
-  ``[link boost_asio.reference.thread_pool.thread_pool.overload3 thread_pool]``(
-      std::size_t num_threads,
-      const execution_context::service_maker & initial_services);
   ``  [''''&raquo;''' [link boost_asio.reference.thread_pool.thread_pool.overload3 more...]]``
 
+  template<
+      typename Allocator>
+  ``[link boost_asio.reference.thread_pool.thread_pool.overload4 thread_pool]``(
+      allocator_arg_t ,
+      const Allocator & a,
+      std::size_t num_threads);
+  ``  [''''&raquo;''' [link boost_asio.reference.thread_pool.thread_pool.overload4 more...]]``
 
-[section:overload1 thread_pool::thread_pool (1 of 3 overloads)]
+  ``[link boost_asio.reference.thread_pool.thread_pool.overload5 thread_pool]``(
+      std::size_t num_threads,
+      const execution_context::service_maker & initial_services);
+  ``  [''''&raquo;''' [link boost_asio.reference.thread_pool.thread_pool.overload5 more...]]``
+
+  template<
+      typename Allocator>
+  ``[link boost_asio.reference.thread_pool.thread_pool.overload6 thread_pool]``(
+      allocator_arg_t ,
+      const Allocator & a,
+      std::size_t num_threads,
+      const execution_context::service_maker & initial_services);
+  ``  [''''&raquo;''' [link boost_asio.reference.thread_pool.thread_pool.overload6 more...]]``
+
+
+[section:overload1 thread_pool::thread_pool (1 of 6 overloads)]
 
 
 Constructs a pool with an automatically determined number of threads. 
@@ -161674,7 +162788,37 @@ Constructs a pool with an automatically determined number of threads.
 
 
 
-[section:overload2 thread_pool::thread_pool (2 of 3 overloads)]
+[section:overload2 thread_pool::thread_pool (2 of 6 overloads)]
+
+
+Constructs a pool with an automatically determined number of threads. 
+
+
+  template<
+      typename Allocator>
+  thread_pool(
+      allocator_arg_t ,
+      const Allocator & a);
+
+
+
+[heading Parameters]
+    
+
+[variablelist
+  
+[[a][An allocator that will be used for allocating objects that are associated with the execution context, such as services and internal state for I/O objects. ]]
+
+]
+
+
+
+
+[endsect]
+
+
+
+[section:overload3 thread_pool::thread_pool (3 of 6 overloads)]
 
 
 Constructs a pool with a specified number of threads. 
@@ -161685,11 +162829,56 @@ Constructs a pool with a specified number of threads.
 
 
 
+[heading Parameters]
+    
+
+[variablelist
+  
+[[num_threads][The number of threads required. ]]
+
+]
+
+
+
+
 [endsect]
 
 
 
-[section:overload3 thread_pool::thread_pool (3 of 3 overloads)]
+[section:overload4 thread_pool::thread_pool (4 of 6 overloads)]
+
+
+Constructs a pool with a specified number of threads. 
+
+
+  template<
+      typename Allocator>
+  thread_pool(
+      allocator_arg_t ,
+      const Allocator & a,
+      std::size_t num_threads);
+
+
+
+[heading Parameters]
+    
+
+[variablelist
+  
+[[num_threads][The number of threads required.]]
+
+[[a][An allocator that will be used for allocating objects that are associated with the execution context, such as services and internal state for I/O objects. ]]
+
+]
+
+
+
+
+[endsect]
+
+
+
+[section:overload5 thread_pool::thread_pool (5 of 6 overloads)]
 
 
 Constructs a pool with a specified number of threads. 
@@ -161708,6 +162897,44 @@ Construct with a service maker, to create an initial set of services that will b
 
 [variablelist
   
+[[num_threads][The number of threads required.]]
+
+[[initial_services][Used to create the initial services. The `make` function will be called once at the end of [link boost_asio.reference.execution_context `execution_context`] construction. ]]
+
+]
+
+
+
+
+[endsect]
+
+
+
+[section:overload6 thread_pool::thread_pool (6 of 6 overloads)]
+
+
+Constructs a pool with a specified number of threads. 
+
+
+  template<
+      typename Allocator>
+  thread_pool(
+      allocator_arg_t ,
+      const Allocator & a,
+      std::size_t num_threads,
+      const execution_context::service_maker & initial_services);
+
+
+Construct with a service maker, to create an initial set of services that will be installed into the execution context at construction time.
+
+
+[heading Parameters]
+    
+
+[variablelist
+  
+[[a][An allocator that will be used for allocating objects that are associated with the execution context, such as services and internal state for I/O objects.]]
+
 [[num_threads][The number of threads required.]]
 
 [[initial_services][Used to create the initial services. The `make` function will be called once at the end of [link boost_asio.reference.execution_context `execution_context`] construction. ]]
@@ -162914,7 +164141,7 @@ Helper function to throw an exception arising from a disposition.
 
 ['Header: ][^boost/asio/time_traits.hpp]
 
-['Convenience header: ][^boost/asio.hpp]
+['Convenience header: ]None
 
 
 [endsect]
@@ -162986,7 +164213,7 @@ Helper function to throw an exception arising from a disposition.
 
 ['Header: ][^boost/asio/time_traits.hpp]
 
-['Convenience header: ][^boost/asio.hpp]
+['Convenience header: ]None
 
 
 [section:add time_traits< boost::posix_time::ptime >::add]
@@ -163019,7 +164246,7 @@ The duration type.
 
 ['Header: ][^boost/asio/time_traits.hpp]
 
-['Convenience header: ][^boost/asio.hpp]
+['Convenience header: ]None
 
 
 [endsect]
@@ -163086,7 +164313,7 @@ The time type.
 
 ['Header: ][^boost/asio/time_traits.hpp]
 
-['Convenience header: ][^boost/asio.hpp]
+['Convenience header: ]None
 
 
 [endsect]
