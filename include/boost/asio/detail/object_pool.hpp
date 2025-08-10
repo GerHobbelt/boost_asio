@@ -79,7 +79,7 @@ public:
   }
 
   // Free an object. Moves it to the free list. No destructors are run.
-  void free(Object* o)
+  void release(Object* o)
   {
     if (live_list_ == o)
       live_list_ = o->next_;
