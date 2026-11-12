@@ -67,6 +67,17 @@ completion token.
 * [@boost_asio/example/cpp11/deferred/deferred_2.cpp]
 
 
+[heading Eager]
+
+Examples showing how to use the [link boost_asio.reference.eager `eager`] completion
+token.
+
+* [@boost_asio/example/cpp11/eager/eager_1.cpp]
+* [@boost_asio/example/cpp11/eager/eager_2.cpp]
+* [@boost_asio/example/cpp11/eager/eager_3.cpp]
+* [@boost_asio/example/cpp11/eager/eager_4.cpp]
+
+
 [heading Echo]
 
 A collection of simple clients and servers, showing the use of both synchronous
@@ -306,16 +317,13 @@ decode structures for transmission over a socket.
 [heading Services]
 
 This example demonstrates how to integrate custom functionality (in this case,
-for logging) into asio's [link boost_asio.reference.io_context io_context], and
-how to use a custom service with [link
-boost_asio.reference.basic_stream_socket basic_stream_socket<>].
+for logging) into asio's [link boost_asio.reference.io_context io_context].
 
 * [@boost_asio/example/cpp11/services/basic_logger.hpp]
 * [@boost_asio/example/cpp11/services/daytime_client.cpp]
 * [@boost_asio/example/cpp11/services/logger.hpp]
 * [@boost_asio/example/cpp11/services/logger_service.cpp]
 * [@boost_asio/example/cpp11/services/logger_service.hpp]
-* [@boost_asio/example/cpp11/services/stream_socket_service.hpp]
 
 
 [heading SOCKS 4]
@@ -534,6 +542,15 @@ Coroutines.
 * [@boost_asio/example/cpp20/coroutines/chat_server.cpp]
 * [@boost_asio/example/cpp20/coroutines/timeout_cancel_after.cpp]
 * [@boost_asio/example/cpp20/coroutines/timeout_watchdog.cpp]
+
+
+[heading Eager]
+
+An example showing how to use the [link boost_asio.reference.eager `eager`]
+completion token to keep several operations in flight, so that each result is
+processed while the next is already being fetched.
+
+* [@boost_asio/example/cpp20/eager/pipeline.cpp]
 
 
 [heading Invocation]
